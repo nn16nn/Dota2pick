@@ -663,6 +663,15 @@ input[type=search],input[type=text],#hgQ,#cmQ{background:var(--s2)!important;bor
 .vsc{display:inline-flex;align-items:center;gap:3px;font-size:10.5px;font-weight:600;padding:1px 6px 1px 2px;border-radius:6px;background:var(--s2);color:var(--dim);font-variant-numeric:tabular-nums}
 .vsc img{width:22px;height:13px;border-radius:3px;object-fit:cover}.vsc.p{color:var(--rad);background:rgba(61,220,151,.1)}.vsc.n{color:var(--dire);background:rgba(255,107,107,.1)}
 .rec .val{font-size:19px!important}
+.cil{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.cii{background:var(--s2);border:1px solid var(--hair);border-radius:10px;padding:5px;text-align:center}
+.cii img{width:100%;aspect-ratio:88/64;object-fit:cover;border-radius:6px;display:block}
+.cii b{display:block;font-family:var(--disp);font-size:15px;color:var(--rad);margin-top:3px}
+.cii span{display:flex;justify-content:center;gap:2px;margin-top:2px}.cii span img{width:18px;height:11px;aspect-ratio:auto;border-radius:2px}
+.cir{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--hair)}.cir>img,.cir .ico{width:46px;height:34px;border-radius:7px;object-fit:cover;flex:0 0 auto}
+.cim{flex:1;min-width:0}.cim b{font-size:13.5px}.cim small{display:block;font-size:11.5px;color:var(--dim);line-height:1.35;margin-top:1px}
+.cib{height:4px;border-radius:9px;background:var(--s3);margin-top:5px;overflow:hidden}.cib i{display:block;height:100%;background:var(--rad);border-radius:9px}
+.cir em{font-style:normal;font-family:var(--disp);font-weight:600;font-size:18px;color:var(--rad);min-width:52px;text-align:right}
 </style>
 </head>
 <body>
@@ -818,7 +827,7 @@ try{ if(sessionStorage.getItem('d2s')) document.getElementById('splash').classNa
 </div>
 
 <script>
-const V='7.4';
+const V='7.5';
 const CDN='https://cdn.cloudflare.steamstatic.com';
 const API='https://api.opendota.com/api';
 const IMG=n=>CDN+'/apps/dota2/images/dota_react/items/'+n+'.png';
@@ -2865,13 +2874,14 @@ function teamPlan(){
   me.forEach(h=>coreList(coreFor(h)).forEach(n=>{ if(!TEAMIT.has(n)) return; const o=owner.get(n); if(!o||pf(n,h)>pf(n,o)) owner.set(n,h); }));
   per.forEach(p=>{ const c=coreFor(p.h); if(!c) return; const f=a=>a.filter(n=>!TEAMIT.has(n)||owner.get(n)===p.h); p.core={...c,early:f(c.early),mid:f(c.mid),late:f(c.late)}; });
   const C=new Map();
-  const add=(n,f,w,why)=>{ const e=C.get(n)||{n,v:0,who:new Map(),why:new Set(),hot:0}; if(f) e.who.set(f.id,f); e.v+=w; if(why) e.why.add(why); C.set(n,e); return e; };
+  // pw — пайыз үшін: 1 = бұл қарсыласқа толық контр (геройға тікелей контр немесе нақты алған затына жауап)
+  const add=(n,f,w,why,pw)=>{ const e=C.get(n)||{n,v:0,who:new Map(),why:new Set(),hot:0,wf:new Map()}; if(f){ e.who.set(f.id,f); e.wf.set(f.id,Math.min(1,(e.wf.get(f.id)||0)+(pw||0))); } e.v+=w; if(why) e.why.add(why); C.set(n,e); return e; };
   fs.forEach(f=>{
     const c=HCOUNTER[key(f)]||HCOUNTER[slug(f.localized_name)];
-    if(c) c.i.forEach((n,i)=>add(n,f,1.2-i*.1,c.w));
-    THREATS.forEach(t=>{ if(has(t.list,f)) t.items.forEach((n,i)=>add(n,f,.6-i*.05,t.ttl)); });
-    (S.fi[f.id]||[]).forEach(it=>{ const r=IREACT[it]; if(r) (r.items||[]).forEach(n=>{ add(n,f,3,'→ '+it).hot=1; }); });
-    predOf(f).forEach(it=>{ const r=IREACT[it]; if(r) (r.items||[]).forEach(n=>{ add(n,f,1.6,'→ '+it+' (әдетте)').hot=1; }); });
+    if(c) c.i.forEach((n,i)=>add(n,f,1.2-i*.1,c.w,1-i*.12));
+    THREATS.forEach(t=>{ if(has(t.list,f)) t.items.forEach((n,i)=>add(n,f,.6-i*.05,t.ttl,.55-i*.06)); });
+    (S.fi[f.id]||[]).forEach(it=>{ const r=IREACT[it]; if(r) (r.items||[]).forEach(n=>{ add(n,f,3,'→ '+it,1).hot=1; }); });
+    predOf(f).forEach(it=>{ const r=IREACT[it]; if(r) (r.items||[]).forEach(n=>{ add(n,f,1.6,'→ '+it+' (әдетте)',.35); }); });
   });
   auraItems(me,fs).forEach(([n,w])=>add(n,null,1.6,w));
   // тек мықтылары
@@ -3078,16 +3088,33 @@ function skillRow(h,small){
 }
 const AIMG=k=>CDN+'/apps/dota2/images/dota_react/abilities/'+k+'.png';
 const tile=(n,cls,cnt,no)=>`<div class="ti${cls?' '+cls:''}" title="${n}">${itemIcon(n)}${cnt?`<i class="tc">${cnt}</i>`:''}${no?`<i class="no">${no}</i>`:''}<span>${n}</span></div>`;
+/* контрпик зат пайызы: қарсылас командасының қанша бөлігіне қарсы (керри/мид салмағы 1.3, саппорт 0.85);
+   қарсылас бұл затқа «жауап беретін» затты нақты алса — +15% */
+function ctrPct(e,fs){
+  if(!fs.length) return 0; const fp=foePos(), wt=f=>[1,2].includes(fp[f.id])?1.3:fp[f.id]===3?1.1:.85;
+  const tot=fs.reduce((a,f)=>a+wt(f),0); let cov=0;
+  e.who.forEach(f=>{ if(fs.some(x=>x.id===f.id)) cov+=wt(f)*(e.wf?Math.max(0,e.wf.get(f.id)||0):1); });
+  return Math.min(100,Math.round(cov/tot*100+(e.hot?10:0)));
+}
+const strongWho=e=>[...e.who.values()].filter(f=>!e.wf||(e.wf.get(f.id)||0)>=.4).sort((a,b)=>(e.wf?(e.wf.get(b.id)||0)-(e.wf.get(a.id)||0):0));
+function ctrList(p,fs){
+  const m=new Map(); [...p.counter,...p.hit.values()].forEach(e=>{ if(!m.has(e.n)) m.set(e.n,e); });
+  return [...m.values()].map(e=>({e,pct:ctrPct(e,fs)})).sort((a,b)=>b.pct-a.pct);
+}
 function seqOf(p){
   const c=p.core; if(!c||c.fail) return [];
   const T=n=>{ if(c.t&&c.t[n]!=null) return c.t[n]; const k=DN2KEY[norm(n)], cost=k&&ITEMDATA&&ITEMDATA[k]?ITEMDATA[k].c:2500; return cost<1500?1.3:cost<3000?1.9:cost<4500?2.3:2.7; };
   const all=[...coreList(c).map(n=>({n,t:T(n),hit:p.hit.get(n)})),...p.counter.map(e=>({n:e.n,t:T(e.n),ctr:e}))];
+  const fs=foeHeroes();
+  if(fs.length){ const top=ctrList(p,fs)[0]; if(top&&top.pct>=50){ const x=all.find(y=>y.n===top.e.n);
+    if(x){ const firstBig=all.filter(y=>itemCost(y.n)>=1500).map(y=>y.t).sort((a,b)=>a-b)[0]; if(firstBig!=null) x.t=Math.min(x.t,firstBig+.05); } } }
   const C=compOf(); // бөлшегі мен өзі қатар тұрмайды (Shadow Blade + Silver Edge → тек Silver Edge)
   const keep=new Set(UPG742.map(u=>u[0]).concat(['Phase Boots'])); // 7.42 жаңарту негізі алдымен алынады
   return all.filter(x=>keep.has(x.n)||!all.some(y=>y!==x&&(C[y.n]||[]).includes(x.n))).sort((a,b)=>a.t-b.t);
 }
 function seqTiles(p,n){
-  return seqOf(p).map((x,i)=>{ const e=x.ctr||x.hit; return tile(x.n,x.ctr?'hotc':x.hit?'hit':'',e&&e.who.size?e.who.size+'/'+n:'',i+1).replace('<div class="ti','<div style="--i:'+i+'" class="ti'); }).join('');
+  const fs=foeHeroes();
+  return seqOf(p).map((x,i)=>{ const e=x.ctr||x.hit; return tile(x.n,x.ctr?'hotc':x.hit?'hit':'',e&&e.who.size?ctrPct(e,fs)+'%':'',i+1).replace('<div class="ti','<div style="--i:'+i+'" class="ti'); }).join('');
 }
 function bindFoeCard(root){
   const fs=foeHeroes();
@@ -3125,6 +3152,7 @@ function renderTeamBuild(){
         ${sk?`<div class="abl">${sk.a.filter(r=>r[4]!=='i').map(r=>`<img class="${r[4]==='u'?'u':''}" src="${AIMG(r[0])}" alt="" title="${r[1]}" loading="lazy" onerror="this.style.display='none'">`).join('')}</div>`:''}</div>
       <div class="grow"><span class="gt">Позиция</span>${posChips(h)}</div>
       <div class="grow"><span class="gt">Сатып алу реті</span>${coreHtml}</div>
+      ${fs.length&&c&&!c.fail?(()=>{ const L=ctrList(p,fs).slice(0,4); return L.length?`<div class="grow"><span class="gt">Контрпик заттар</span><div class="cil">${L.map(({e,pct})=>`<div class="cii">${itemIcon(e.n)}<b>${pct}%</b><span>${strongWho(e).slice(0,3).map(f=>`<img src="${f.img}" alt="">`).join('')}</span></div>`).join('')}</div></div>`:''; })():''}
       ${tip742(h)?`<p class="why t742"><b>7.42:</b> ${tip742(h)}</p>`:''}`;
     card.onclick=()=>{ PLANH=h.id; go('p-items',1); setTimeout(()=>{ const m=document.getElementById('myHeroes'); if(m) window.scrollTo({top:m.getBoundingClientRect().top+scrollY-70,behavior:RM?'auto':'smooth'}); },450); };
     bindPos(card,h,()=>renderTeamBuild());
@@ -3634,7 +3662,7 @@ async function showPlan(h){
   let counter;
   if(!fs.length) counter='<div class="empty">Қарсылас геройларын қосқанда, дәл соларға қарсы заттар осында шығады.</div>';
   else if(!why.length) counter='<div class="empty">Бұл геройға қосымша қарсы зат қажет емес — негізгі жинақпен жүре бер.</div>';
-  else counter=`<div class="card"><h3>Неге бұл заттар</h3>${why.map(({e})=>`<p class="why rs"><b>${e.n}</b> — ${whoOf(e).map(f=>f.localized_name).join(', ')}${e.why.size?': '+[...e.why].slice(0,2).join(' · '):''}</p>`).join('')}</div>`;
+  else counter=`<div class="card"><h3>Контрпик заттар</h3><p class="why" style="margin:2px 0 6px">Пайыз — қарсылас командасының қанша бөлігіне қарсы (керри мен мид ауырырақ саналады). Ең жоғарысы бірінші.</p>${ctrList(p,fs).map(({e,pct})=>`<div class="cir">${itemIcon(e.n)}<div class="cim"><b>${e.n}</b><small>${(strongWho(e).length?strongWho(e):whoOf(e)).map(f=>f.localized_name).join(', ')}${e.why.size?' — '+[...e.why].slice(0,2).join(' · '):''}</small><div class="cib"><i style="width:${pct}%"></i></div></div><em>${pct}%</em></div>`).join('')}</div>`;
   const extra=p.extra.length?`<div class="card"><h3>Тағы не қосуға болады</h3><div class="plist">${p.extra.map(e=>row(e.n,e.why,null)).join('')}</div></div>`:'';
   const have=p.have.length?`<div class="card"><h3>Қолда бар — дұрыс таңдау</h3><div class="plist">${p.have.map(e=>row(e.n,[...e.why][0]||'',whoOf(e))).join('')}</div></div>`:'';
   const own=S.fi[h.id]||[];
