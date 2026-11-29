@@ -659,6 +659,10 @@ input[type=search],input[type=text],#hgQ,#cmQ{background:var(--s2)!important;bor
 .wkd{display:flex;gap:6px;align-items:flex-end;margin:6px 0 8px}.wkd div{flex:1;text-align:center}.wkd span{display:flex;flex-direction:column-reverse;align-items:center;height:48px;justify-content:flex-start;gap:1px}
 .wkd i{width:14px;border-radius:3px}.wkd i.w{background:var(--rad)}.wkd i.l{background:var(--dire)}.wkd small{font-size:10px;color:var(--mute)}
 .rgb{height:8px;border-radius:99px;background:var(--s3);overflow:hidden;margin:6px 0}.rgb i{display:block;height:100%;background:linear-gradient(90deg,#5D78F5,#A9BBFF);border-radius:99px;transition:width .6s var(--ease)}
+.vsr{display:flex;flex-wrap:wrap;gap:4px;margin:5px 0 4px}
+.vsc{display:inline-flex;align-items:center;gap:3px;font-size:10.5px;font-weight:600;padding:1px 6px 1px 2px;border-radius:6px;background:var(--s2);color:var(--dim);font-variant-numeric:tabular-nums}
+.vsc img{width:22px;height:13px;border-radius:3px;object-fit:cover}.vsc.p{color:var(--rad);background:rgba(61,220,151,.1)}.vsc.n{color:var(--dire);background:rgba(255,107,107,.1)}
+.rec .val{font-size:19px!important}
 </style>
 </head>
 <body>
@@ -814,7 +818,7 @@ try{ if(sessionStorage.getItem('d2s')) document.getElementById('splash').classNa
 </div>
 
 <script>
-const V='7.3';
+const V='7.4';
 const CDN='https://cdn.cloudflare.steamstatic.com';
 const API='https://api.opendota.com/api';
 const IMG=n=>CDN+'/apps/dota2/images/dota_react/items/'+n+'.png';
@@ -2539,7 +2543,8 @@ function renderRecs(){
     box.innerHTML='<div class="empty"><b>Қарсылас әлі бос</b>Оң жақтағы «Бос» орынға басып, қарсылас алған геройды қос. Әр герой қосылған сайын ұсыныс дәлдене береді.</div>';
     return;
   }
-  const all=list.filter(x=>passFilter(x.h,filt));
+  // контрпик пайызы бойынша: ең жоғарысы бірінші
+  const all=list.filter(x=>passFilter(x.h,filt)).sort((a,b)=>b.score-a.score);
   const f=all.slice(0,recAll?25:8);
   hint.textContent=S.foe.length+' қарсыласқа · 7.42a, '+(MU7.n/1e6).toFixed(1)+' млн ойын';
   more.style.display=all.length>8?'':'none'; more.textContent=recAll?'Азырақ көрсету':'Тағы көрсету';
@@ -2549,12 +2554,14 @@ function renderRecs(){
   f.forEach(x=>{
     const b=document.createElement('button');
     b.className='rec'+(x.score<0?' bad':'');
-    const good=x.det.filter(d=>d.c>=0.8).slice(0,2).map(d=>d.f.localized_name+' +'+d.c.toFixed(1)).join(' · ');
+    const good='';
+    const vs=[...x.det].sort((a,b)=>b.c-a.c).map(d=>`<span class="vsc ${d.c>=0.5?'p':d.c<=-0.5?'n':''}"><img src="${d.f.img}" alt="">${d.c>0?'+':''}${d.c.toFixed(1)}%</span>`).join('');
     const warn=x.det.filter(d=>d.back>=1).slice(0,1).map(d=>' · ⚠ '+d.f.localized_name).join('');
     const pos=posOf(x.h).join(' / ')||x.h.roles.slice(0,2).map(r=>ROLEKK[r]||r).join(' · ');
     b.innerHTML=`<img class="por" src="${x.h.img}" alt="" loading="lazy">
       <div class="info"><div class="nm">${x.h.localized_name}${has(FAV,x.h)?' <span style="color:var(--gold)">★</span>':''}</div>
       <div class="rl"><b style="color:var(--gold);font-weight:600">${pos}</b>${good?' — '+good:''}${x.cmb?' · комбо: '+x.cmb:x.syn>=3.5?' · байланыс ✓':''}${patchTag(x.h)}${MYH[x.h.id]?` · <span class="myt">★ сенікі ${(MYH[x.h.id].wr*100).toFixed(0)}%</span>`:''}${warn}</div>
+      <div class="vsr">${vs}</div>
       <div class="bar"><i data-w="${Math.min(100,Math.abs(x.score)/max*100).toFixed(1)}" style="width:0"></i></div></div>
       <div class="val" data-to="${x.score.toFixed(2)}">${fmtPct(0)}</div>`;
     b.onclick=()=>{ if(S.mine.length<5){ S.mine.push(x.h.id); save(); board(); buzz(12); toast(x.h.localized_name+' командаға қосылды'); } else toast('Команда толы'); };
