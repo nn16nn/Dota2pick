@@ -714,11 +714,7 @@ try{ if(sessionStorage.getItem('d2s')) document.getElementById('splash').classNa
     <div id="recs"></div>
     <button class="btn" id="recMore" style="display:none"></button>
 
-    <div class="sec" id="bansec"><h2>Кімді бан қылу</h2><span class="hint" id="banHint"></span></div>
-    <div id="bans"></div>
 
-    <div class="sec" id="idsec"><h2>Идеал команда</h2><span class="hint" id="idHint"></span></div>
-    <div id="ideal"></div>
 
 
     <div class="sec" id="tbsec"><h2>Команда жинағы</h2><span class="hint" id="tmHint"></span></div>
@@ -827,7 +823,7 @@ try{ if(sessionStorage.getItem('d2s')) document.getElementById('splash').classNa
 </div>
 
 <script>
-const V='7.5';
+const V='7.6';
 const CDN='https://cdn.cloudflare.steamstatic.com';
 const API='https://api.opendota.com/api';
 const IMG=n=>CDN+'/apps/dota2/images/dota_react/items/'+n+'.png';
@@ -1307,7 +1303,7 @@ let S = LS.get('state') || {};
 // сақталған күй бүлінсе де (мысалы fi жоқ) бет құламауы үшін
 function normState(){
   if(!S||typeof S!=='object') S={};
-  ['mine','foe','ban'].forEach(k=>{ if(!Array.isArray(S[k])) S[k]=[]; });
+  ['mine','foe'].forEach(k=>{ if(!Array.isArray(S[k])) S[k]=[]; }); S.ban=[]; // бан бөлімі алынды — ескі бандар ұсынысты жасырмасын
   if(!S.fi||typeof S.fi!=='object') S.fi={};
   if(!S.pos||typeof S.pos!=='object') S.pos={};
 }
@@ -1961,7 +1957,7 @@ function board(){
   // алдымен көрінетін бөлік (ұяшықтар, жеңіс, ұсыныс), қалғаны келесі кадрларда — интерфейс тұрып қалмайды
   const tok=++BTOK, run=f=>{ try{ f(); }catch(e){ console.error(e); } };
   [()=>slots('mine'),()=>slots('foe'),renderWin,renderPlan,renderRecs].forEach(run);
-  const rest=[renderLane,renderBans,renderIdeal,renderPickItems];
+  const rest=[renderLane,renderPickItems];
   const next=()=>{ if(tok!==BTOK||!rest.length) return; run(rest.shift()); setTimeout(next,0); };
   requestAnimationFrame(()=>setTimeout(next,0));
 }
