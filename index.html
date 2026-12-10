@@ -871,7 +871,7 @@ try{ if(sessionStorage.getItem('d2s')) document.getElementById('splash').classNa
 </div>
 
 <script>
-const V='7.7';
+const V='7.8';
 const CDN='https://cdn.cloudflare.steamstatic.com';
 const API='https://api.opendota.com/api';
 const IMG=n=>CDN+'/apps/dota2/images/dota_react/items/'+n+'.png';
@@ -1369,8 +1369,8 @@ const has=(list,h)=>list.includes(key(h))||list.includes(slug(h.localized_name))
 const POS={
  carry:['antimage','anti_mage','arc_warden','bloodseeker','chaos_knight','clinkz','drow_ranger','ember_spirit','faceless_void','gyrocopter','juggernaut','kez','life_stealer','lifestealer','lone_druid','luna','medusa','meepo','monkey_king','morphling','naga_siren','phantom_assassin','phantom_lancer','razor','riki','slark','sniper','spectre','sven','templar_assassin','terrorblade','troll_warlord','ursa','weaver','skeleton_king','wraith_king','alchemist','huskar','lycan','marci','muerta','tiny','dawnbreaker','nevermore','shadow_fiend','bristleback','ringmaster'],
  mid:['nevermore','shadow_fiend','invoker','storm_spirit','queenofpain','puck','tinker','zuus','zeus','lina','ember_spirit','void_spirit','templar_assassin','death_prophet','huskar','viper','pangolier','arc_warden','leshrac','necrolyte','necrophos','kunkka','sniper','alchemist','monkey_king','razor','batrider','muerta','kez','obsidian_destroyer','outworld_destroyer','dragon_knight','pudge','tiny','windrunner','clinkz','broodmother','meepo','morphling','shredder','timbersaw','lone_druid','mirana','ringmaster','primal_beast','earth_spirit','magnataur','magnus'],
- off:['axe','bristleback','centaur','doom_bringer','doom','dragon_knight','legion_commander','mars','night_stalker','primal_beast','pudge','sand_king','slardar','tidehunter','shredder','timbersaw','underlord','abyssal_underlord','beastmaster','brewmaster','broodmother','dark_seer','magnataur','magnus','tusk','abaddon','dawnbreaker','marci','enigma','elder_titan','lycan','chaos_knight','skeleton_king','wraith_king','windrunner','venomancer','viper','phoenix','snapfire','kunkka','batrider','rattletrap','clockwerk','death_prophet','furion','natures_prophet','pangolier','tiny','spirit_breaker','void_spirit','sven'],
- sup:['crystal_maiden','lion','shadow_shaman','witch_doctor','dazzle','warlock','jakiro','lich','oracle','disruptor','grimstroke','wisp','io','keeper_of_the_light','skywrath_mage','silencer','treant','treant_protector','undying','vengefulspirit','venomancer','winter_wyvern','bane','bounty_hunter','chen','dark_willow','earth_spirit','enchantress','enigma','hoodwink','mirana','ogre_magi','omniknight','phoenix','pugna','rubick','shadow_demon','snapfire','spirit_breaker','techies','tusk','abaddon','ancient_apparition','rattletrap','clockwerk','elder_titan','marci','nyx_assassin','visage','ringmaster','weaver','sand_king','pudge','riki','clinkz']
+ off:['bex','axe','bristleback','centaur','doom_bringer','doom','dragon_knight','legion_commander','mars','night_stalker','primal_beast','pudge','sand_king','slardar','tidehunter','shredder','timbersaw','underlord','abyssal_underlord','beastmaster','brewmaster','broodmother','dark_seer','magnataur','magnus','tusk','abaddon','dawnbreaker','marci','enigma','elder_titan','lycan','chaos_knight','skeleton_king','wraith_king','windrunner','venomancer','viper','phoenix','snapfire','kunkka','batrider','rattletrap','clockwerk','death_prophet','furion','natures_prophet','pangolier','tiny','spirit_breaker','void_spirit','sven'],
+ sup:['bex','crystal_maiden','lion','shadow_shaman','witch_doctor','dazzle','warlock','jakiro','lich','oracle','disruptor','grimstroke','wisp','io','keeper_of_the_light','skywrath_mage','silencer','treant','treant_protector','undying','vengefulspirit','venomancer','winter_wyvern','bane','bounty_hunter','chen','dark_willow','earth_spirit','enchantress','enigma','hoodwink','mirana','ogre_magi','omniknight','phoenix','pugna','rubick','shadow_demon','snapfire','spirit_breaker','techies','tusk','abaddon','ancient_apparition','rattletrap','clockwerk','elder_titan','marci','nyx_assassin','visage','ringmaster','weaver','sand_king','pudge','riki','clinkz']
 };
 const POSKK={carry:'Керри',mid:'Мидер',off:'Хард линия',sup:'Қолдау'};
 
@@ -1553,6 +1553,7 @@ const IREACT={
 
 /* Әр геройға нақты қарсы заттар (Dotabuff/Dota2counters/Fandom counter гайдтарынан жинақталған) */
 const HCOUNTER={
+ bex:{i:['Black King Bar','Pipe of Insight','Manta Style','Lotus Orb','Eternal Shroud'],w:'Madness (өз командаңды ұрасың), тамыр, ульт-барьер'},
  phantom_assassin:{i:['Monkey King Bar','Bloodthorn','Silver Edge',"Heaven's Halberd",'Assault Cuirass'],w:'жалтару + крит'},
  antimage:{i:['Scythe of Vyse','Orchid Malevolence','Abyssal Blade','Rod of Atos'],w:'блинк, мана жеу'},
  juggernaut:{i:['Ghost Scepter',"Eul's Scepter of Divinity",'Force Staff','Crimson Guard','Spirit Vessel'],w:'Omnislash пен емдеу ыдысы'},
@@ -1734,6 +1735,8 @@ async function getJSON(url){
 let HSTAT_T=0;
 async function loadHeroes(force){
   let d=force?null:LS.get('heroes',7);
+  // жаңа герой Bex & Bogg (9.12): ескі кэште жоқ болса тізімді бір рет жаңартамыз (желі болмаса ескісі қалады)
+  if(d&&Array.isArray(d)&&!d.some(x=>x.id===150)){ try{ const n=await getJSON(API+'/heroStats'); if(Array.isArray(n)&&n.length){ d=n; LS.set('heroes',d); } }catch(e){} }
   if(!d){ d=await getJSON(API+'/heroStats'); LS.set('heroes',d); }
   try{ HSTAT_T=JSON.parse(localStorage.getItem('d2pick.heroes')).t; }catch(e){ HSTAT_T=Date.now(); }
   HEROES=d.map(h=>{
@@ -2034,7 +2037,8 @@ const posOf=h=>Object.keys(POS).filter(p=>has(POS[p],h)).map(p=>POSKK[p]);
 
 /* ---------- ұсыныс ---------- */
 /* Dotabuff counters: кім қай геройға қарсы жақсы (жеңіс айырмасы ×10, ≥1500 матч) */
-const DBC={"Abaddon":"Anti-Mage~27|Outworld Destroyer~25|Undying~20|Ancient Apparition~20|Pangolier~19|Monkey King~19|Nyx Assassin~19|Slark~18",
+const DBC={"Bex":"Silencer~30|Anti-Mage~28|Nyx Assassin~25|Lion~22|Pugna~20|Shadow Shaman~20|Lifestealer~20|Juggernaut~18",
+"Abaddon":"Anti-Mage~27|Outworld Destroyer~25|Undying~20|Ancient Apparition~20|Pangolier~19|Monkey King~19|Nyx Assassin~19|Slark~18",
 "Alchemist":"Slark~26|Huskar~19|Slardar~18|Terrorblade~16|Monkey King~14|Ancient Apparition~14|Doom~13|Timbersaw~12",
 "Ancient Apparition":"Brewmaster~35|Arc Warden~34|Phantom Lancer~33|Lycan~32|Spectre~27|Puck~26|Storm Spirit~23|Void Spirit~22",
 "Anti-Mage":"Huskar~64|Meepo~59|Axe~53|Slardar~38|Ursa~35|Troll Warlord~34|Lone Druid~31|Legion Commander~31",
@@ -2190,7 +2194,7 @@ function scoreVs(h,fs){
       const a7=adv7(h.id,f.id);
       let c, back;
       if(a7!=null){ c=a7; back=Math.max(0,-a7); }      // 7.42a паб дерегі (негізгі)
-      else { const st=ctr(f.localized_name).get(hn)||0; back=mine.get(f.localized_name)||0; c=st-back; }
+      else { const st=(ctr(f.localized_name).get(hn)||0)||((NEWVS[hn]||{})[f.localized_name]||0); back=mine.get(f.localized_name)||((NEWVS[f.localized_name]||{})[hn]||0); c=st-back; }
       // про-ойындар (OpenDota) — шағын қосымша салмақ
       const r=MU[f.id]&&MU[f.id][h.id];
       if(r&&r.games_played>=30) c=c*.85+((1-r.wins/r.games_played)-h.base)*100*r.games_played/(r.games_played+200)*.15;
@@ -2347,9 +2351,11 @@ const pkB=h=>{ if(TIERRK==='T') return h.tp||0; const b=(TRK.find(x=>x[0]===TIER
 const TPOS=[['c','Керри'],['m','Мидер'],['o','Хард линия'],['s','Саппорт']];
 function renderPatch(){
   const box=document.getElementById('p42a'); if(!box) return;
+  const nh=HEROES.some(x=>x.id===NEWHERO.id);
   const L=(arr,c)=>arr.filter(n=>P42A[n]).map(n=>{ const h=HEROES.find(x=>x.localized_name===n); return h?`<button class="pch ${c}" data-id="${h.id}"><img src="${h.img}" alt=""><span>${n}</span></button>`:''; }).join('');
   const up=['Huskar','Lina','Juggernaut','Snapfire','Timbersaw','Naga Siren','Faceless Void','Gyrocopter','Necrophos'], dn=['Riki','Phantom Assassin','Meepo','Abaddon','Lycan','Beastmaster','Medusa','Dazzle','Troll Warlord','Wraith King','Visage','Broodmother','Phantom Lancer','Shadow Shaman','Primal Beast'], ad=['Chaos Knight','Sven'];
-  box.innerHTML=`<details class="card pc" open><summary><h3 style="display:inline">Патч 7.42a</h3> <span class="why">· 24.11 · басып анықтама</span></summary>
+  box.innerHTML=`<details class="card pc" open><summary><h3 style="display:inline">Патч 7.42a</h3> <span class="why">· 24.11${nh?' · жаңа герой 9.12':''} · басып анықтама</span></summary>
+    ${nh?`<div class="gt">Жаңа герой · ${NEWHERO.date}</div><div class="pcg">${L(['Bex'],'u')}</div><p class="why" style="margin:4px 0 0">${NEWHERO.name} — 128-герой, ақыл, алыстан, саппорт/инициатор. Статистика жиналғанша контрпик механика бойынша бағаланады.</p>`:''}
     <div class="gt">Күшейді</div><div class="pcg">${L(up,'u')}</div>
     <div class="gt">Әлсіреді</div><div class="pcg">${L(dn,'d')}</div>
     <div class="gt">Өзгерді</div><div class="pcg">${L(ad,'a')}</div>
@@ -3003,7 +3009,11 @@ const P742={ // 7.42 + 7.42a (24.11.2026) — dota2.com патч жазбасы
       'Riki','Phantom Assassin','Meepo','Abaddon','Dazzle','Medusa','Visage','Troll Warlord','Shadow Shaman','Omniknight','Primal Beast','Shadow Demon','Phantom Lancer'],
   imba:['Chaos Knight','Clockwerk','Pugna','Chen','Huskar']};
 const PATCH='7.42a';
+// жаңа герой: статистика әлі жоқ — механика бойынша алғашқы бағалау (ойын саны жиналғанда OpenDota дерегі ауыстырады)
+const NEWVS={'Bex':{'Troll Warlord':2.2,'Phantom Assassin':2,'Slark':2,'Ursa':2,'Faceless Void':1.8,'Queen of Pain':1.8,'Puck':1.5,'Monkey King':1.5}};
+const NEWHERO={id:150,n:'Bex',name:'Bex & Bogg',date:'9.12.2026'};
 const P42A={ // 7.42a: геройға не өзгерді (қысқа)
+ 'Bex':'Жаңа герой (9.12): Madness — 100 стакта жау өз командасын ұрады. Қарсы: BKB, Pipe, Manta (тамырды алады), Silencer/Lion — айқайды үзеді.',
  'Huskar':'Burning Spear 0.6% (0.5 еді), Life Break CD −1с, секіргенде 80% маг. қорғаныс.','Lina':'+1 күш, ептілік өсімі 2.6, Flame Cloak 40% маг. қорғаныс, 8 сек.',
  'Juggernaut':'Bladeform 12 стак, Healing Ward 110 мана.','Snapfire':'Cookie CD −1с, Lil\' Shredder арзан.','Timbersaw':'Миссқа да Reactive Armor стагы беріледі.',
  'Naga Siren':'Eelskin 5% әр Нагаға, радиус 1200.','Faceless Void':'Time Dilation DPS 9/10/11/12.','Gyrocopter':'Flak Cannon CD 24с.','Necrophos':'Reaper\'s Scythe CD 95с.',
@@ -3023,6 +3033,10 @@ const HERO742={
    kk:'Патчтың басты жеңімпазы. Жаңа туа біткен: жүгірген сайын жылдамдай түседі. Жаңа белсенді скилл: ульттың иллюзиясы тірі болса — картаның кез келген нүктесіне ландшафтқа қарамай жүгіріп барасың. Sabatons-ты Power Treads-сіз де ал, Аганим — көп ойында, Shadow Blade + Sabatons + туа біткен = кенет шабуыл. Io-мен бірге — екі глобал қозғалыс. Мидте де ойнауға болады.',
    ru:'Главный победитель патча. Новая врождённая: разгоняется при движении. Новая активка: если жива иллюзия от ульты — бежит в любую точку карты сквозь ландшафт. Sabatons даже без Power Treads, Аганим почти всегда, Shadow Blade + Sabatons + врождённая. С Io — два глобальных перемещения. Даже мидовый CK разумен.',
    en:'Biggest winner of the patch. New innate: speeds up while moving. New active: while an ult illusion lives, run anywhere on the map ignoring terrain. Sabatons even without Treads, Aghanim\'s most games, Shadow Blade + Sabatons. Great with Io; even mid CK works.'},
+ 'Bex':{must:['Blink Dagger',"Aghanim's Shard"],
+   kk:'<b>ЖАҢА ГЕРОЙ (9.12).</b> Ақыл, алыстан. 4-позиция / хард / мид. Барлық шабуыл мен скилл <b>Madness</b> жинайды: 100-ге жетсе жау өз командасын ұрады. Q — тамыр 2.5с + Cosmic Horror; W — одақтастың жанындағы жауларды 3с соң тартып әкеледі (650-ден алыстаса үзіледі); E — 4с конус айқай (тоқтатуға болады — сайлент/хекс); R — 1800 барьер шар, 14с, Engorge жауларды жұтып лақтырады. Blink + R — басты инициация. Captains Mode-та әзірге жоқ.',
+   ru:'<b>НОВЫЙ ГЕРОЙ (9.12).</b> Интеллект, дальний бой. 4 позиция / офлейн / мид. Все атаки и скиллы копят <b>Madness</b>: на 100 враг бьёт своих. Q — рут 2.5с + Cosmic Horror; W — через 3с притягивает врагов к союзнику (рвётся дальше 650); E — 4с конус крика (сбивается сайленсом/хексом); R — шар с барьером 1800, 14с, Engorge глотает и выплёвывает врагов. Blink + R — главная инициация. В Captains Mode пока нет.',
+   en:'<b>NEW HERO (Dec 9).</b> Intelligence, ranged. Pos 4 / offlane / mid. Every attack and spell builds <b>Madness</b>: at 100 the enemy attacks his own team. Q — 2.5s root + Cosmic Horror; W — pulls enemies to an ally after 3s (snaps past 650); E — 4s cone shriek (interrupt with silence/hex); R — 1800 barrier ball for 14s, Engorge swallows and spits enemies. Blink + R is the main initiation. Not in Captains Mode yet.'},
  'Beastmaster':{must:["Aghanim's Scepter"],
    kk:'Аганим «өте қатты күшейтілді» — алдымен соны ал, Blink міндетті емес. Inner Beast 10-деңгейде +37 шабуыл жылдамдығы береді.',
    ru:'Аганим «чрезвычайно сильно баффнут» — берите первым, Blink может быть не нужен. Inner Beast к 10 уровню даёт +37 скорости атаки.',
