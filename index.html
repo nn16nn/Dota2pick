@@ -757,6 +757,27 @@ input[type=search],input[type=text],#hgQ,#cmQ{background:var(--s2)!important;bor
 .cdb.rdy{border-color:var(--rad);background:color-mix(in srgb,var(--rad) 12%,var(--panel))}.cdb.rdy .cdt{color:var(--rad)}
 .cdb.na{display:flex;opacity:.6}.cdb.bb{grid-template-columns:auto 1fr;padding:6px 7px}.cdb.bb .cdn{display:none}.cdb.bb .cdbb{grid-row:1/2}.cdb.bb .cdt{grid-row:1/2}
 .pko{font-weight:600}.pko.late{color:var(--imba)}.pko.safe{color:var(--rad)}
+
+/* матч талдау v2 */
+.grd{margin-left:auto;flex:0 0 auto;width:46px;height:46px;border-radius:12px;border:2px solid var(--c);display:grid;place-content:center;text-align:center;line-height:1}
+.grd b{font-family:var(--disp);font-size:20px;color:var(--c)}.grd small{font-size:9.5px;color:var(--dim)}
+.mah .mx{margin-left:8px}
+.gadv{display:block;width:100%;height:96px;color:var(--txt);margin-top:6px}
+.gax{display:flex;justify-content:space-between;font-size:10.5px;color:var(--dim)}
+.exg{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:6px;margin-top:6px}
+.exg div{background:var(--s2);border:1px solid var(--hair);border-radius:9px;padding:6px 8px}.exg small{display:block;font-size:10.5px;color:var(--dim)}.exg b{font-size:14px;font-variant-numeric:tabular-nums}
+.sbt{font-size:11px;letter-spacing:.08em;text-transform:uppercase;margin:10px 0 4px;color:var(--rad)}.sbt.d{color:var(--dire)}
+.sbr{display:grid;grid-template-columns:44px 1fr auto 44px;gap:8px;align-items:center;width:100%;padding:5px 6px;border-radius:8px;border:1px solid transparent;background:none;color:var(--txt);text-align:left}
+.sbr:hover{background:var(--s2)}.sbr.me{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 10%,transparent)}
+.sbr img{width:44px;height:25px;border-radius:4px;object-fit:cover;background:#0B0F18}
+.sbn{min-width:0}.sbn b{display:block;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sbn small{font-size:10.5px;color:var(--dim)}
+.sbk{font-size:12.5px;font-variant-numeric:tabular-nums}.sbg{font-size:12px;color:var(--gold);text-align:right;font-variant-numeric:tabular-nums}
+.mvp{font-style:normal;font-size:9.5px;font-weight:700;padding:1px 5px;border-radius:5px;background:var(--imba);color:#111;margin-left:4px;vertical-align:1px}
+.plc{display:grid;grid-template-columns:44px 1fr;gap:8px;padding:8px 6px;border-top:1px solid var(--hair);border-left:3px solid var(--rad)}.plc.d{border-left-color:var(--dire)}
+.plc img{width:44px;height:25px;border-radius:4px;object-fit:cover}.plc b{font-size:12.5px;display:block}.plc small{display:block;font-size:11px;color:var(--dim)}
+.plc em{display:inline-block;font-style:normal;font-size:11px;margin:4px 4px 0 0;padding:2px 7px;border-radius:6px;background:var(--s2)}
+.plc em.bad{color:var(--dire)}.plc em.warn{color:var(--imba)}.plc em.good{color:var(--rad)}
+.midr{display:flex;gap:6px;margin:4px 0 10px}.midr input{flex:1;min-width:0;background:var(--s2);border:1px solid var(--line);border-radius:10px;padding:9px 12px;color:var(--txt);font:inherit;font-size:14px}
 </style>
 </head>
 <body>
@@ -845,6 +866,7 @@ try{ if(sessionStorage.getItem('d2s')) document.getElementById('splash').classNa
     <div id="week"></div>
     <div id="rankg"></div>
     <div id="coach"></div>
+    <div class="midr"><input id="midIn" inputmode="numeric" placeholder="Кез келген матч ID — талдау" autocomplete="off"><button class="chip" id="midGo">Талдау</button></div>
     <div id="match"></div>
     <div id="prof"></div>
     <div id="games"></div>
@@ -933,7 +955,7 @@ try{ if(sessionStorage.getItem('d2s')) document.getElementById('splash').classNa
 </div>
 
 <script>
-const V='8.1';
+const V='8.2';
 const CDN='https://cdn.cloudflare.steamstatic.com';
 const API='https://api.opendota.com/api';
 const IMG=n=>CDN+'/apps/dota2/images/dota_react/items/'+n+'.png';
@@ -1377,6 +1399,8 @@ Object.assign(I18N.ru,{"Өлімді азайт": "Меньше смертей",
 Object.assign(I18N.en,{"Өлімді азайт": "Die less", "Әр ойында": "Per game at most", "өлімнен аспа": "deaths", "Рейтингке назар": "Focus on ranked", "Келесі ойындарды рейтингте ойна, жеңіс 50%+": "Play your next games in ranked, 50%+ wins", "Сенімді геройлар": "Comfort heroes", "Тек ең жақсы 3 геройыңда ойна": "Play only your best 3 heroes", "Тильтке тоқта": "Stop the tilt", "2 жеңілістен кейін үзіліс жаса — келесі ойынды жеңу": "Take a break after 2 losses — win the next one", "Ойынды ерте аяқта": "End games earlier", "35 минутқа дейін аяқтауға ұмтыл": "Aim to finish before 35 min", "Түнгі ойын": "Late-night games", "Сағат 00:00-ден кейін ойнама": "Don't play after midnight", "Ұрысқа қатыс": "Join the fights", "KDA-ны": "Keep KDA at", "деңгейде ұста": "or higher", "Жеңілген ойындарда орта есеппен": "In losses you average", "өлім, жеңгенде": "deaths, in wins", ". Өлім — жеңілістің басты белгісі.": ". Deaths are the main sign of a loss.", "40+ минуттық ойындарда жеңіс": "Win rate in 40+ min games", "(жалпы": "(overall", "Кеш ойында әлсізсің — ерте аяқта.": "You're weaker late — close games early.", "30 минутқа дейінгі ойындарда жеңіс": "Win rate in games under 30 min", "Ерте ойында жиі ұтыласың — линия мен ерте ұрысқа мән бер.": "You often lose early — focus on laning and early fights.", "Турбода": "Turbo", "рейтинг ойындарында": "ranked", "Рейтингте сабырлырақ ойна.": "Play calmer in ranked.", "Түн ортасынан кейін (00–06) жеңіс": "After midnight (00–06) win rate", "— шаршап ойнайсың.": "— you play tired.", "Қатарынан 2 жеңілістен кейінгі ойында жеңіс": "After 2 losses in a row win rate", "Тильт — үзіліс жаса.": "Tilt — take a break.", "жеңіс. Бұл геройды уақытша қой.": "wins. Shelve this hero for a while.", "Орташа KDA": "Average KDA", "— төмен. Ұрысқа командамен бірге кір, жалғыз жүрме.": "— low. Fight with your team, don't roam alone.", "Коуч": "Coach", "Керемет деңгей": "Excellent", "Жақсы деңгей": "Good", "Орташа деңгей": "Average", "Әлсіз деңгей": "Weak", "Соңғы 20 ойын: жеңіс, KDA, өлім бойынша": "Last 20 games: wins, KDA, deaths", "алдыңғы 20:": "previous 20:", "Ойын ұтқызатын әдеттер": "Habits that cost you games", "Қайталанатын қате табылмады — осылай жалғастыр.": "No recurring mistakes — keep it up.", "Апта мақсаты": "Weekly focus", "Мақсат ету": "Set as goal", "Мақсат қойылды": "Goal set", "ойын орындалды": "games done", "Келесі ойындардан бастап есептеледі": "Counts from your next games", "25 ойын": "25 games", "50 ойын": "50 games", "100 ойын": "100 games", "Форма · 10 ойындық жеңіс сызығы": "Form · 10-game win rate", "Рөлдер": "Roles", "Орман": "Jungle", "Про ойындар · тікелей": "Pro games · live", "Ең жоғары MMR ойындары · тікелей": "Top MMR games · live", "Қазір тікелей ойын жоқ.": "No live games right now."});
 Object.assign(I18N.ru,{"Терзатель өлді": "Терзатель убит", "Терзатель қайта шығады": "Терзатель появится", "Рошан №": "Рошан №", "түсіреді:": "дроп:", "Қарсылас ульттары": "Ульты соперника", "Пик бетінде қарсыластарды қос — олардың ульты мен бай-бэгін осы жерден бақылайсың.": "Добавь соперников на вкладке Пик — здесь будешь следить за их ультами и байбеком.", "Ульт деңгейі:": "Уровень ульты:", "авто": "авто", "Жау ульт қолданса немесе бай-бэк алса — бас. Дайын болғанда діріл береді.": "Жми, когда враг использовал ульту или байбек. Когда будет готово — вибрация.", "Ульт қысқа — бақылау керек емес": "Короткий КД — следить не нужно", "Бай-бэк": "Байбек", "Барлығын тазалау": "Очистить всё", "ДАЙЫН": "ГОТОВО", "бай-бэк": "байбек", "⏳ соңында ал": "⏳ бери последним", "— қауіп:": "— угроза:", "🔒 ерте алуға болады": "🔒 можно брать рано"});
 Object.assign(I18N.en,{"Терзатель өлді": "Tormentor died", "Терзатель қайта шығады": "Tormentor respawns", "Рошан №": "Roshan #", "түсіреді:": "drops:", "Қарсылас ульттары": "Enemy ultimates", "Пик бетінде қарсыластарды қос — олардың ульты мен бай-бэгін осы жерден бақылайсың.": "Add enemies on the Pick tab — track their ultimates and buybacks here.", "Ульт деңгейі:": "Ult level:", "авто": "auto", "Жау ульт қолданса немесе бай-бэк алса — бас. Дайын болғанда діріл береді.": "Tap when an enemy uses their ult or buyback. Vibrates when it's ready.", "Ульт қысқа — бақылау керек емес": "Short cooldown — no need to track", "Бай-бэк": "Buyback", "Барлығын тазалау": "Clear all", "ДАЙЫН": "READY", "бай-бэк": "buyback", "⏳ соңында ал": "⏳ pick late", "— қауіп:": "— risk:", "🔒 ерте алуға болады": "🔒 safe early pick"});
+Object.assign(I18N.ru,{"Оған қарсы:": "Против него:", "Өлімдердің көбі": "Больше всего смертей", "линия кезеңінде (0–10 мин)": "на линии (0–10 мин)", "орта ойында (10–25 мин)": "в мидгейме (10–25 мин)", "кеш ойында (25+ мин)": "в лейте (25+ мин)", "Линияда сақ бол, руна мен ганк уақытын бақыла.": "Осторожнее на линии, следи за рунами и ганками.", "Картаны жиі қара, жалғыз фармдама — варды қорғал.": "Чаще смотри на карту, не фарми один — держись под вардами.", "Кеште бір өлім = ойын. Позицияңды арттан ұста, бай-бэк ақшасын сақта.": "В лейте одна смерть = игра. Стой сзади, держи золото на байбек.", "Бетбұрыс сәті:": "Переломный момент:", "алтын айырмасы": "разница золота", "Бай-бэк:": "Байбек:", "TP аз қолданылды (": "Мало TP (", "рет) — ұрысқа телепортпен кешікпе.": "раз) — не опаздывай на драки.", "Сентри аз:": "Мало сентри:", "Жау вардтарын алу (деворд) үшін сентри қажет.": "Сентри нужны для деварда.", "Ұрысқа қатысу": "Участие в драках", "— командамен бірге жүр.": "— держись с командой.", "Ойыншылар · басып сол ойыншыны талда": "Игроки · нажми, чтобы разобрать игрока", "Аноним": "Аноним", "· жеңіс": "· победа", "🔍 Ойыншыларды тексеру (смурф, тильт, герой тәжірибесі)": "🔍 Проверить игроков (смурф, тильт, опыт на герое)", "Алтын айырмасы (сенің команда) · қызыл нүкте — сенің өлімің": "Разница золота (твоя команда) · красная точка — твоя смерть", "Көрсеткіштер": "Показатели", "Өлі уақыт": "Время мёртвым", "Стан": "Станы", "Стак": "Стаки", "Мұнараға зиян": "Урон по башням", "Емдеу": "Лечение", "Обс / Сентри": "Обс / Сентри", "10 мин крип": "Крипы к 10 мин", "Профиль жабық": "Профиль скрыт", "Жүктелмеді": "Не загрузилось", "Жаңа аккаунт (": "Новый аккаунт (", "ойын) — смурф болуы мүмкін": "игр) — возможно смурф", "— басты геройы (": "— его мейн (", "Кез келген матч ID — талдау": "Любой ID матча — разбор", "Матч ID енгіз": "Введи ID матча", "басқа ойыншы": "другой игрок", "Бұл матчта ойыншы деректері жоқ.": "В этом матче нет данных игрока.", "Сені ең көп өлтірген:": "Чаще всех тебя убивал:", "— тым көп.": "— слишком много.", "Линия ұтылды (10 мин):": "Линия проиграна (10 мин):", "Линияны ұттыңдар (10 мин):": "Линия выиграна (10 мин):", "Линия тең (10 мин):": "Линия ровная (10 мин):", "алтын, қарсы:": "золота, против:", "— осы кезде сенің өлімің:": "— твоих смертей в этот момент:", "WR — өте күшті": "WR — очень силён", "Тильт 🔻": "Тильт 🔻", "— бұл геройда сирек ойнайды": "— редко играет на этом герое"});
+Object.assign(I18N.en,{"Оған қарсы:": "Counter:", "Өлімдердің көбі": "Most deaths", "линия кезеңінде (0–10 мин)": "in lane (0–10 min)", "орта ойында (10–25 мин)": "in mid game (10–25 min)", "кеш ойында (25+ мин)": "in late game (25+ min)", "Линияда сақ бол, руна мен ганк уақытын бақыла.": "Be careful in lane, watch runes and ganks.", "Картаны жиі қара, жалғыз фармдама — варды қорғал.": "Check the map, don't farm alone — stay under wards.", "Кеште бір өлім = ойын. Позицияңды арттан ұста, бай-бэк ақшасын сақта.": "Late game one death = the game. Stay back, keep buyback gold.", "Бетбұрыс сәті:": "Turning point:", "алтын айырмасы": "gold swing", "Бай-бэк:": "Buyback:", "TP аз қолданылды (": "Few TP uses (", "рет) — ұрысқа телепортпен кешікпе.": "times) — don't be late to fights.", "Сентри аз:": "Few sentries:", "Жау вардтарын алу (деворд) үшін сентри қажет.": "Sentries are needed to deward.", "Ұрысқа қатысу": "Teamfight participation", "— командамен бірге жүр.": "— stick with your team.", "Ойыншылар · басып сол ойыншыны талда": "Players · tap to analyze a player", "Аноним": "Anonymous", "· жеңіс": "· win", "🔍 Ойыншыларды тексеру (смурф, тильт, герой тәжірибесі)": "🔍 Check players (smurf, tilt, hero experience)", "Алтын айырмасы (сенің команда) · қызыл нүкте — сенің өлімің": "Gold lead (your team) · red dot — your death", "Көрсеткіштер": "Stats", "Өлі уақыт": "Time dead", "Стан": "Stuns", "Стак": "Stacks", "Мұнараға зиян": "Tower damage", "Емдеу": "Healing", "Обс / Сентри": "Obs / Sentry", "10 мин крип": "CS at 10 min", "Профиль жабық": "Private profile", "Жүктелмеді": "Failed to load", "Жаңа аккаунт (": "New account (", "ойын) — смурф болуы мүмкін": "games) — maybe a smurf", "— басты геройы (": "— main hero (", "Кез келген матч ID — талдау": "Any match ID — analyze", "Матч ID енгіз": "Enter a match ID", "басқа ойыншы": "another player", "Бұл матчта ойыншы деректері жоқ.": "No player data in this match.", "Сені ең көп өлтірген:": "Killed you most:", "— тым көп.": "— too much.", "Линия ұтылды (10 мин):": "Lane lost (10 min):", "Линияны ұттыңдар (10 мин):": "Lane won (10 min):", "Линия тең (10 мин):": "Lane even (10 min):", "алтын, қарсы:": "gold, vs:", "— осы кезде сенің өлімің:": "— your deaths then:", "WR — өте күшті": "WR — very strong", "Тильт 🔻": "Tilt 🔻", "— бұл геройда сирек ойнайды": "— rarely plays this hero"});
 const I18MAP={}, I18RE={};
 function trStr(t){
   if(LANG==='kk'||!I18N[LANG]) return t;
@@ -3662,14 +3686,39 @@ function counterFor(h,foes){
   });
   return [...C.values()].filter(e=>e.v>=1&&fits(e.n,h)&&itemOk(e.n,0,h)&&(itemCost(e.n)>=1200||DETECT.has(e.n))).sort((a,b)=>b.v-a.v).slice(0,5);
 }
-async function openMatch(mid){
+
+/* ---------- МАТЧТАҒЫ ОЙЫНШЫЛАРДЫ ТЕКСЕРУ: смурф, тильт, герой тәжірибесі ---------- */
+async function checkPlayers(m,btn){
+  const out=document.getElementById('plRes'); if(!out) return;
+  const ps=[...m.players].sort((a,b)=>a.player_slot-b.player_slot); out.innerHTML=skel(2);
+  const res=new Array(ps.length); let i=0;
+  const work=async()=>{ while(i<ps.length){ const k=i++, p=ps[k]; if(!p.account_id){ res[k]={p,anon:1}; continue; }
+    try{ const [wl,ms]=await Promise.all([getJSON(API+'/players/'+p.account_id+'/wl'),getJSON(API+'/players/'+p.account_id+'/matches?limit=20&project=hero_id&project=player_slot&project=radiant_win&project=start_time&project=kills&project=deaths&project=assists')]);
+      res[k]={p,wl,ms:Array.isArray(ms)?ms.filter(x=>x.start_time<m.start_time||ms.length<5):[]}; }catch(e){ res[k]={p,err:1}; } } };
+  await Promise.all([work(),work(),work()]);
+  const w=x=>(x.player_slot<128)===x.radiant_win;
+  out.innerHTML=res.map(r=>{ const p=r.p, hh=BYID[p.hero_id]||{img:'',localized_name:'?'}, nm=p.personaname||(p.account_id?'ID '+p.account_id:'Аноним');
+    if(r.anon) return `<div class="plc"><img src="${hh.img}" alt=""><div><b>${nm}</b><small>Профиль жабық</small></div></div>`;
+    if(r.err) return `<div class="plc"><img src="${hh.img}" alt=""><div><b>${nm}</b><small>Жүктелмеді</small></div></div>`;
+    const tot=(r.wl.win||0)+(r.wl.lose||0), all=tot?Math.round(r.wl.win/tot*100):null, ms=r.ms, n=ms.length, rw=n?Math.round(ms.filter(w).length/n*100):null;
+    const last5=ms.slice(0,5), l5=last5.filter(x=>!w(x)).length, onH=ms.filter(x=>x.hero_id===p.hero_id).length;
+    const kda=n?((ms.reduce((a,x)=>a+x.kills+x.assists,0))/Math.max(1,ms.reduce((a,x)=>a+x.deaths,0))).toFixed(1):'-';
+    const fl=[];
+    if(tot&&tot<300) fl.push(['warn',`Жаңа аккаунт (${tot} ойын) — смурф болуы мүмкін`]);
+    if(n>=10&&rw>=75) fl.push(['warn',`🔥 ${rw}% WR — өте күшті`]);
+    if(last5.length>=5&&l5>=4) fl.push(['bad',`Тильт 🔻 ${l5}/5`]);
+    if(onH>=6) fl.push(['good',`${hh.localized_name} — басты геройы (${onH}/${n})`]); else if(n>=10&&onH===0) fl.push(['warn',`${hh.localized_name} — бұл геройда сирек ойнайды`]);
+    return `<div class="plc${p.player_slot<128?' r':' d'}"><img src="${hh.img}" alt=""><div><b>${nm}</b><small>🎮 ${tot} · ${all??'—'}% WR · ${n} ⟶ ${rw??'—'}% · KDA ${kda}</small>${fl.map(([c,t])=>`<em class="${c}">${t}</em>`).join('')}</div></div>`; }).join('');
+}
+async function openMatch(mid,slot){
   const box=document.getElementById('match'), acct=+LS.get('acct');
   box.innerHTML=skel(3);
   window.scrollTo({top:box.getBoundingClientRect().top+scrollY-70,behavior:RM?'auto':'smooth'});
   let m=GM.match[mid];
   try{ if(!m){ m=await getJSON(API+'/matches/'+mid); GM.match[mid]=m; } }catch(e){ box.innerHTML='<div class="empty">Матч жүктелмеді — кейін қайта көр.</div>'; return; }
-  const me=(m.players||[]).find(x=>x.account_id===acct);
-  if(!me){ box.innerHTML='<div class="empty">Бұл матчта сенің деректерің жабық.</div>'; return; }
+  const me=(m.players||[]).find(x=>slot!=null?x.player_slot===slot:x.account_id===acct)||(slot==null&&(m.players||[])[0]);
+  if(!me){ box.innerHTML='<div class="empty">Бұл матчта ойыншы деректері жоқ.</div>'; return; }
+  const notMe=me.account_id!==acct;
   const rad=me.player_slot<128, win=rad===m.radiant_win, mins=Math.max(1,m.duration/60);
   const team=m.players.filter(x=>(x.player_slot<128)===rad), foes=m.players.filter(x=>(x.player_slot<128)!==rad);
   const h=BYID[me.hero_id]||{localized_name:'?',img:'',name:''};
@@ -3717,10 +3766,60 @@ async function openMatch(mid){
   IT.forEach(x=>{ const d=x.my-x.med; if(d>=300) tips.push(['bad',`${x.n} ${Math.round(d/60)} минут кеш (сен ${durTxt(x.my)}, әдетте ${durTxt(x.med)}). Ерте алғандар ${Math.round(x.fw*100)}% жеңеді, кеш — ${Math.round(x.sw*100)}%.`]);
     else if(d<=-120) tips.push(['good',`${x.n} тез алынды (${durTxt(x.my)}, әдетте ${durTxt(x.med)}).`]); });
   const dpm=me.deaths/mins; if(dpm>.3&&me.deaths>=8) tips.push(['bad',`Әр ${Math.round(1/dpm)} минут сайын өлдің — өлім ақша мен уақытты алады.`]);
+  /* ---- терең талдау (парс болған матчта) ---- */
+  const sgn=rad?1:-1, adv=(m.radiant_gold_adv||[]).map(v=>v*sgn);
+  const myD=[]; foes.forEach(f=>(f.kills_log||[]).forEach(k=>{ if(k.key===h.name) myD.push({t:k.time,by:f.hero_id}); })); myD.sort((a,b)=>a.t-b.t);
+  const kb=Object.entries(me.killed_by||{}).filter(([k])=>k.startsWith('npc_dota_hero_')).map(([k,v])=>({h:HEROES.find(x=>x.name===k),v})).filter(x=>x.h).sort((a,b)=>b.v-a.v);
+  if(kb.length&&kb[0].v>=3){ const top=kb[0], ci=counterFor(h,[top.h]).filter(e=>!names.includes(e.n)).slice(0,2).map(e=>e.n);
+    tips.push(['bad',`Сені ең көп өлтірген: ${top.h.localized_name} (${top.v}×).${ci.length?' Оған қарсы: '+ci.join(', ')+'.':''}`]); }
+  const ph=[myD.filter(d=>d.t<600).length,myD.filter(d=>d.t>=600&&d.t<1500).length,myD.filter(d=>d.t>=1500).length];
+  if(myD.length>=5){ const i=ph.indexOf(Math.max(...ph)); tips.push(['warn',`Өлімдердің көбі ${['линия кезеңінде (0–10 мин)','орта ойында (10–25 мин)','кеш ойында (25+ мин)'][i]}: ${ph[i]}/${myD.length}. ${['Линияда сақ бол, руна мен ганк уақытын бақыла.','Картаны жиі қара, жалғыз фармдама — варды қорғал.','Кеште бір өлім = ойын. Позицияңды арттан ұста, бай-бэк ақшасын сақта.'][i]}`]); }
+  const dead=me.life_state_dead||0; if(dead>=m.duration*.12&&me.deaths>=5) tips.push(['bad',`Өлі уақыт: ${durTxt(dead)} (${Math.round(dead/m.duration*100)}%) — тым көп.`]);
+  // линия: 10-минуттағы алтын — сенің линияң мен қарсы линия
+  let laneR=null;
+  if(me.lane&&Array.isArray(me.gold_t)&&me.gold_t.length>10){ const g10=x=>(x.gold_t&&x.gold_t[10])||0, my=team.filter(x=>x.lane===me.lane), op=foes.filter(x=>x.lane===me.lane);
+    if(op.length){ const d=my.reduce((a,x)=>a+g10(x),0)-op.reduce((a,x)=>a+g10(x),0); laneR={d,op:op.map(x=>BYID[x.hero_id]).filter(Boolean)};
+      const opn=laneR.op.map(x=>x.localized_name).join(' + '), dv=(d>0?'+':'−')+Math.abs(Math.round(d));
+      tips.unshift(d<=-800?['bad',`Линия ұтылды (10 мин): ${dv} алтын, қарсы: ${opn}.`]:d>=800?['good',`Линияны ұттыңдар (10 мин): ${dv} алтын, қарсы: ${opn}.`]:['warn',`Линия тең (10 мин): ${dv} алтын, қарсы: ${opn}.`]); } }
+  // бетбұрыс сәті
+  let turn=null; if(adv.length>6){ for(let i=0;i+2<adv.length;i++){ const s=adv[i+2]-adv[i]; if(!turn||(win?s>turn.s:s<turn.s)) turn={i,s}; } }
+  if(turn&&Math.abs(turn.s)>=2500){ const dd=myD.filter(d=>d.t>=turn.i*60-30&&d.t<=(turn.i+2)*60+30).length;
+    tips.push([win?'good':'bad',`Бетбұрыс сәті: ${turn.i}–${turn.i+2} мин, алтын айырмасы ${turn.s>0?'+':''}${(turn.s/1000).toFixed(1)}k${dd?` — осы кезде сенің өлімің: ${dd}`:''}.`]); }
+  const bbn=(me.buyback_log||[]).length; if(bbn) tips.push(['warn',`Бай-бэк: ${bbn} рет.`]);
+  const tp=(me.item_uses||{}).tpscroll; if(tp!=null&&core&&tp<m.duration/600) tips.push(['warn',`TP аз қолданылды (${tp} рет) — ұрысқа телепортпен кешікпе.`]);
+  if(core&&me.camps_stacked==null);
+  if(!core&&me.sen_placed!=null&&me.sen_placed<3&&m.duration>1500) tips.push(['warn',`Сентри аз: ${me.sen_placed}. Жау вардтарын алу (деворд) үшін сентри қажет.`]);
+  if(me.teamfight_participation!=null&&me.teamfight_participation<.45&&m.duration>1200) tips.push(['bad',`Ұрысқа қатысу ${Math.round(me.teamfight_participation*100)}% — командамен бірге жүр.`]);
+  // жалпы баға
+  const qs=st.map(x=>x[2]).filter(x=>x!=null), qa=qs.length?qs.reduce((a,x)=>a+x,0)/qs.length:.5;
+  const sc=Math.max(0,Math.min(100,Math.round(qa*70+kp*25+(win?8:0)-Math.max(0,me.deaths-6)*2.5+10)));
+  const grade=sc>=85?'S':sc>=70?'A':sc>=55?'B':sc>=40?'C':'D', gcol=sc>=70?'var(--rad)':sc>=55?'var(--gold)':'var(--dire)';
+  // ойыншылар кестесі + MVP
+  const ps=[...m.players].sort((a,b)=>a.player_slot-b.player_slot), val=x=>(x.kills||0)*3+(x.assists||0)*1.5-(x.deaths||0)*2+(x.gold_per_min||0)/40+(x.hero_damage||0)/2500+(x.tower_damage||0)/2000+(x.hero_healing||0)/2500;
+  const mvp=[...ps].sort((a,b)=>val(b)-val(a))[0];
+  const RK=['','Herald','Guardian','Crusader','Archon','Legend','Ancient','Divine','Immortal'], rkT=t=>t?RK[Math.floor(t/10)]+(t%10&&t<80?' '+t%10:''):'';
+  const row=x=>{ const hh=BYID[x.hero_id]||{img:'',localized_name:'?'}, r=x.player_slot<128;
+    return `<button class="sbr${x===me?' me':''}" data-slot="${x.player_slot}"><img src="${hh.img}" alt=""><span class="sbn"><b>${x.personaname||(x.account_id?'ID '+x.account_id:'Аноним')}${x===mvp?' <i class="mvp">MVP</i>':''}</b><small>${hh.localized_name}${x.rank_tier?' · '+rkT(x.rank_tier):''}</small></span><span class="sbk">${x.kills}/${x.deaths}/${x.assists}</span><span class="sbg">${((x.net_worth||0)/1000).toFixed(1)}k</span></button>`; };
+  const sb=`<div class="grow"><span class="gt">Ойыншылар · басып сол ойыншыны талда</span><div class="sbt r"><span>Radiant${m.radiant_win?' · жеңіс':''}</span></div>${ps.filter(x=>x.player_slot<128).map(row).join('')}<div class="sbt d"><span>Dire${m.radiant_win?'':' · жеңіс'}</span></div>${ps.filter(x=>x.player_slot>=128).map(row).join('')}
+    <button class="btn" id="plChk" style="margin-top:8px">🔍 Ойыншыларды тексеру (смурф, тильт, герой тәжірибесі)</button><div id="plRes"></div></div>`;
+  // алтын графигі
+  let gsv='';
+  if(adv.length>3){ const W=320,H=96,n=adv.length-1, mx=Math.max(2000,...adv.map(Math.abs)), y=v=>(H/2-v/mx*(H/2-6)).toFixed(1), x=i=>(i/n*W).toFixed(1);
+    const pts=adv.map((v,i)=>`${x(i)},${y(v)}`).join(' '), area=`0,${H/2} ${pts} ${W},${H/2}`;
+    gsv=`<div class="grow"><span class="gt">Алтын айырмасы (сенің команда) · қызыл нүкте — сенің өлімің</span>
+      <svg class="gadv" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><defs><clipPath id="gup"><rect x="0" y="0" width="${W}" height="${H/2}"/></clipPath><clipPath id="gdn"><rect x="0" y="${H/2}" width="${W}" height="${H/2}"/></clipPath></defs>
+      <polygon points="${area}" fill="var(--rad)" fill-opacity=".28" clip-path="url(#gup)"/><polygon points="${area}" fill="var(--dire)" fill-opacity=".28" clip-path="url(#gdn)"/>
+      <line x1="0" x2="${W}" y1="${H/2}" y2="${H/2}" stroke="currentColor" stroke-opacity=".25"/><polyline points="${pts}" fill="none" stroke="var(--txt)" stroke-width="1.6" vector-effect="non-scaling-stroke"/>
+      ${turn&&Math.abs(turn.s)>=2500?`<rect x="${x(turn.i)}" y="0" width="${(2/n*W).toFixed(1)}" height="${H}" fill="var(--gold)" fill-opacity=".14"/>`:''}
+      ${myD.map(d=>{ const i=Math.min(n,d.t/60), v=adv[Math.floor(i)]||0; return `<circle cx="${(i/n*W).toFixed(1)}" cy="${y(v)}" r="3.2" fill="var(--dire)" stroke="var(--bg)" stroke-width="1"/>`; }).join('')}</svg>
+      <div class="gax"><span>0</span><span>${Math.round(n/2)} мин</span><span>${n} мин</span></div></div>`; }
+  // қосымша көрсеткіштер
+  const ex=[['Ұрысқа қатысу',me.teamfight_participation!=null?Math.round(me.teamfight_participation*100)+'%':null],['Өлі уақыт',dead?durTxt(dead):null],['Стан',me.stuns?Math.round(me.stuns)+' с':null],['Стак',me.camps_stacked||null],['Мұнараға зиян',me.tower_damage?((me.tower_damage)/1000).toFixed(1)+'k':null],['Емдеу',me.hero_healing?(me.hero_healing/1000).toFixed(1)+'k':null],['Обс / Сентри',me.obs_placed!=null?me.obs_placed+' / '+(me.sen_placed||0):null],['APM',me.actions_per_min||null],['Бай-бэк',bbn||null],['10 мин крип',Array.isArray(me.lh_t)&&me.lh_t[10]!=null?me.lh_t[10]+' / '+((me.dn_t||[])[10]||0):null]].filter(x=>x[1]!=null);
+  const exh=ex.length?`<div class="grow"><span class="gt">Көрсеткіштер</span><div class="exg">${ex.map(([l,v])=>`<div><small>${l}</small><b>${v}</b></div>`).join('')}</div></div>`:'';
   const lead=tips.find(t=>t[0]===(win?'good':'bad'));
   box.innerHTML=`<div class="card ma"><div class="mah"><img src="${h.img}" alt="">
       <div><div class="pn">${h.localized_name} — <b class="${win?'gw':'gl'}">${win?'Жеңіс':'Жеңіліс'}</b></div>
-      <div class="pw">${me.kills}/${me.deaths}/${me.assists} · ${durTxt(m.duration)} · ${agoTxt(m.start_time)}</div></div><button class="mx" aria-label="✕">✕</button></div>
+      <div class="pw">${me.kills}/${me.deaths}/${me.assists} · ${durTxt(m.duration)} · ${agoTxt(m.start_time)}${notMe?' · '+(me.personaname||'басқа ойыншы'):''}</div></div><div class="grd" style="--c:${gcol}" title="${sc}/100"><b>${grade}</b><small>${sc}</small></div><button class="mx" aria-label="✕">✕</button></div>
     <div class="grow"><span class="gt">Осы геройдағы басқа ойыншылармен салыстыру</span>
       ${st.map(([l,v,q])=>`<div class="br"><span>${l}</span><div class="bb"><i style="width:${q==null?0:Math.round(q*100)}%;background:${q==null?'#333':q<.3?'var(--dire)':q>=.7?'var(--rad)':'var(--gold)'}"></i></div><b>${v}</b></div>`).join('')}
       <p class="why" style="margin:4px 0 0">Командадағы ақша орны: ${nwR}/5 · Команда зиянының ${Math.round(share*100)}% · KP ${Math.round(kp*100)}%</p></div>
@@ -3728,14 +3827,20 @@ async function openMatch(mid){
     ${lead?`<div class="lead ${win?'g':'b'}"><span>${win?'Жеңіске не көмектесті':'Неге жеңілдің — басты себеп'}</span>${lead[1]}</div>`:''}
     ${IT.length?`<div class="grow"><span class="gt">Зат уақыты (осы геройдағы басқалармен)</span>${IT.map(x=>{ const d=x.my-x.med, c=d>=300?'gl':d<=-60?'gw':'';
       return `<div class="itm"><span>${x.n}</span><b class="${c}">${durTxt(x.my)}</b><small>әдетте ${durTxt(x.med)}</small><em class="${c}">${d>0?'+':''}${Math.round(d/60)} мин</em></div>`; }).join('')}</div>`:''}
+    ${gsv}${exh}
     <div class="grow"><span class="gt">Талдау</span>${tips.map(([c,t])=>`<p class="tip ${c}">${t}</p>`).join('')||'<p class="why">Ерекше ескерту жоқ.</p>'}</div>
-    <div class="grow"><span class="gt">Қарсылас</span>${heroBadges(foeH,5)}</div>
+    ${sb}
     ${parsed?'':'<button class="btn" id="parseBtn" style="margin-top:10px">Толық талдау сұрау (вард, линия, зат уақыты)</button>'}</div>`;
   box.querySelector('.mx').onclick=()=>{ box.innerHTML=''; };
+  box.querySelectorAll('.sbr').forEach(b=>b.onclick=()=>{ buzz(6); openMatch(mid,+b.dataset.slot); });
+  const pc=document.getElementById('plChk'); if(pc) pc.onclick=()=>{ pc.disabled=true; checkPlayers(m,pc); };
   const pb=document.getElementById('parseBtn');
   if(pb) pb.onclick=async()=>{ pb.disabled=true; try{ await fetch(API+'/request/'+mid,{method:'POST'}); toast('Сұралды — 2–5 минуттан соң қайта аш'); delete GM.match[mid]; }catch(e){ toast('Сұрау жіберілмеді'); } };
 }
 
+(()=>{ const i=document.getElementById('midIn'), g=document.getElementById('midGo'); if(!i||!g) return;
+  const go=()=>{ const v=(i.value.match(/\d{6,}/)||[])[0]; if(!v){ toast('Матч ID енгіз'); return; } buzz(6); openMatch(+v); };
+  g.onclick=go; i.onkeydown=e=>{ if(e.key==='Enter') go(); }; })();
 /* ---------- герой таңдағыш ---------- */
 function openPicker(side){
   shSide=side; shFilt='all';

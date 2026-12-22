@@ -1,5 +1,5 @@
 /* Dota 2 Pick — service worker (автожаңарту) */
-const V = '8.1';
+const V = '8.2';
 const C = 'd2pick-' + V;
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './skills.json'];
 
