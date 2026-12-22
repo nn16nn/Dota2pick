@@ -741,6 +741,22 @@ input[type=search],input[type=text],#hgQ,#cmQ{background:var(--s2)!important;bor
 .lvt{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;font-size:13px;font-weight:600}.lvt .r{color:var(--rad);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lvt .d{color:var(--dire);text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lvt b{font-family:Unbounded,Inter,sans-serif;font-size:15px}
 .lvm{display:flex;gap:10px;flex-wrap:wrap;font-size:11.5px;color:var(--dim);margin-top:3px}
 .lvp{display:flex;justify-content:space-between;gap:8px;margin-top:6px}.lvp span{display:flex;gap:2px}.lvp img{width:30px;height:17px;border-radius:3px;object-fit:cover}
+
+/* рошан дроп, ульт трекері, пик тәртібі */
+.rdrop{margin:0 0 6px;font-size:12.5px;color:var(--dim);text-align:center}.rdrop b{color:var(--gold);font-weight:600}
+.cdc .cdh{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.cdc h3{margin:0}.cdc .cdh .chip{padding:5px 10px;font-size:12px}
+.cdg{display:flex;flex-direction:column;gap:6px}
+.cdr{display:grid;grid-template-columns:48px 1fr 84px;gap:6px;align-items:stretch}
+.cdp{width:48px;height:100%;min-height:44px;object-fit:cover;border-radius:8px;background:#0B0F18}
+.cdb{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:8px;align-items:center;text-align:left;padding:6px 9px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--txt);min-width:0;transition:background .2s,border-color .2s}
+.cdb .cda,.cdb .cdbb{grid-row:1/3;width:30px;height:30px;border-radius:7px;object-fit:cover;background:#0B0F18}
+.cdbb{display:grid;place-content:center;font-style:normal;font-weight:700;font-size:11px;color:var(--gold);border:1px solid var(--line)}
+.cdn{font-size:11.5px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cdt{font-family:var(--disp);font-size:15px;font-variant-numeric:tabular-nums}
+.cdb.run{border-color:var(--dire);background:color-mix(in srgb,var(--dire) 14%,var(--panel))}.cdb.run .cdt{color:var(--dire)}
+.cdb.rdy{border-color:var(--rad);background:color-mix(in srgb,var(--rad) 12%,var(--panel))}.cdb.rdy .cdt{color:var(--rad)}
+.cdb.na{display:flex;opacity:.6}.cdb.bb{grid-template-columns:auto 1fr;padding:6px 7px}.cdb.bb .cdn{display:none}.cdb.bb .cdbb{grid-row:1/2}.cdb.bb .cdt{grid-row:1/2}
+.pko{font-weight:600}.pko.late{color:var(--imba)}.pko.safe{color:var(--rad)}
 </style>
 </head>
 <body>
@@ -808,6 +824,7 @@ try{ if(sessionStorage.getItem('d2s')) document.getElementById('splash').classNa
   <section id="p-meta" class="page">
     <div class="sec"><h2>Ойын таймері</h2><span class="hint" id="tmrHint">горнда баста</span></div>
     <div id="timer"></div>
+    <div id="cds"></div>
     <div class="sec"><h2>Герой анықтамасы</h2><span class="hint">кез келген герой</span></div>
     <div id="hguide"></div>
     <div id="myh"></div>
@@ -916,7 +933,7 @@ try{ if(sessionStorage.getItem('d2s')) document.getElementById('splash').classNa
 </div>
 
 <script>
-const V='8.0';
+const V='8.1';
 const CDN='https://cdn.cloudflare.steamstatic.com';
 const API='https://api.opendota.com/api';
 const IMG=n=>CDN+'/apps/dota2/images/dota_react/items/'+n+'.png';
@@ -1358,6 +1375,8 @@ Object.assign(I18N.en,{"Ancient Seal + сиқыр": "Ancient Seal + magic", "Ast
 Object.assign(I18N.ru,{"Fiend's Grip BKB-дан өтеді":"Fiend's Grip пробивает BKB"});Object.assign(I18N.en,{"Fiend's Grip BKB-дан өтеді":"Fiend's Grip pierces BKB"});
 Object.assign(I18N.ru,{"Өлімді азайт": "Меньше смертей", "Әр ойында": "За игру не больше", "өлімнен аспа": "смертей", "Рейтингке назар": "Фокус на рейтинг", "Келесі ойындарды рейтингте ойна, жеңіс 50%+": "Играй следующие игры в рейтинге, 50%+ побед", "Сенімді геройлар": "Надёжные герои", "Тек ең жақсы 3 геройыңда ойна": "Играй только на 3 лучших героях", "Тильтке тоқта": "Стоп тильт", "2 жеңілістен кейін үзіліс жаса — келесі ойынды жеңу": "После 2 поражений сделай перерыв — выиграй следующую", "Ойынды ерте аяқта": "Заканчивай игру раньше", "35 минутқа дейін аяқтауға ұмтыл": "Старайся закончить до 35 минуты", "Түнгі ойын": "Ночные игры", "Сағат 00:00-ден кейін ойнама": "Не играй после 00:00", "Ұрысқа қатыс": "Участвуй в драках", "KDA-ны": "Держи KDA", "деңгейде ұста": "и выше", "Жеңілген ойындарда орта есеппен": "В поражениях в среднем", "өлім, жеңгенде": "смертей, в победах", ". Өлім — жеңілістің басты белгісі.": ". Смерти — главный признак поражений.", "40+ минуттық ойындарда жеңіс": "В играх 40+ минут побед", "(жалпы": "(всего", "Кеш ойында әлсізсің — ерте аяқта.": "В лейте ты слабее — заканчивай раньше.", "30 минутқа дейінгі ойындарда жеңіс": "В играх до 30 минут побед", "Ерте ойында жиі ұтыласың — линия мен ерте ұрысқа мән бер.": "Часто проигрываешь рано — уделяй внимание линии и ранним дракам.", "Турбода": "В турбо", "рейтинг ойындарында": "в рейтинге", "Рейтингте сабырлырақ ойна.": "В рейтинге играй спокойнее.", "Түн ортасынан кейін (00–06) жеңіс": "После полуночи (00–06) побед", "— шаршап ойнайсың.": "— играешь уставшим.", "Қатарынан 2 жеңілістен кейінгі ойында жеңіс": "После 2 поражений подряд побед", "Тильт — үзіліс жаса.": "Тильт — делай перерыв.", "жеңіс. Бұл геройды уақытша қой.": "побед. Отложи этого героя на время.", "Орташа KDA": "Средний KDA", "— төмен. Ұрысқа командамен бірге кір, жалғыз жүрме.": "— низкий. Заходи в драки с командой, не ходи один.", "Коуч": "Коуч", "Керемет деңгей": "Отлично", "Жақсы деңгей": "Хорошо", "Орташа деңгей": "Средне", "Әлсіз деңгей": "Слабо", "Соңғы 20 ойын: жеңіс, KDA, өлім бойынша": "Последние 20 игр: победы, KDA, смерти", "алдыңғы 20:": "прошлые 20:", "Ойын ұтқызатын әдеттер": "Привычки, из-за которых проигрываешь", "Қайталанатын қате табылмады — осылай жалғастыр.": "Повторяющихся ошибок нет — так держать.", "Апта мақсаты": "Цель недели", "Мақсат ету": "Сделать целью", "Мақсат қойылды": "Цель поставлена", "ойын орындалды": "игр выполнено", "Келесі ойындардан бастап есептеледі": "Считается со следующих игр", "25 ойын": "25 игр", "50 ойын": "50 игр", "100 ойын": "100 игр", "Форма · 10 ойындық жеңіс сызығы": "Форма · линия побед за 10 игр", "Рөлдер": "Роли", "Орман": "Лес", "Про ойындар · тікелей": "Про-матчи · live", "Ең жоғары MMR ойындары · тікелей": "Игры с самым высоким MMR · live", "Қазір тікелей ойын жоқ.": "Сейчас нет live-игр."});
 Object.assign(I18N.en,{"Өлімді азайт": "Die less", "Әр ойында": "Per game at most", "өлімнен аспа": "deaths", "Рейтингке назар": "Focus on ranked", "Келесі ойындарды рейтингте ойна, жеңіс 50%+": "Play your next games in ranked, 50%+ wins", "Сенімді геройлар": "Comfort heroes", "Тек ең жақсы 3 геройыңда ойна": "Play only your best 3 heroes", "Тильтке тоқта": "Stop the tilt", "2 жеңілістен кейін үзіліс жаса — келесі ойынды жеңу": "Take a break after 2 losses — win the next one", "Ойынды ерте аяқта": "End games earlier", "35 минутқа дейін аяқтауға ұмтыл": "Aim to finish before 35 min", "Түнгі ойын": "Late-night games", "Сағат 00:00-ден кейін ойнама": "Don't play after midnight", "Ұрысқа қатыс": "Join the fights", "KDA-ны": "Keep KDA at", "деңгейде ұста": "or higher", "Жеңілген ойындарда орта есеппен": "In losses you average", "өлім, жеңгенде": "deaths, in wins", ". Өлім — жеңілістің басты белгісі.": ". Deaths are the main sign of a loss.", "40+ минуттық ойындарда жеңіс": "Win rate in 40+ min games", "(жалпы": "(overall", "Кеш ойында әлсізсің — ерте аяқта.": "You're weaker late — close games early.", "30 минутқа дейінгі ойындарда жеңіс": "Win rate in games under 30 min", "Ерте ойында жиі ұтыласың — линия мен ерте ұрысқа мән бер.": "You often lose early — focus on laning and early fights.", "Турбода": "Turbo", "рейтинг ойындарында": "ranked", "Рейтингте сабырлырақ ойна.": "Play calmer in ranked.", "Түн ортасынан кейін (00–06) жеңіс": "After midnight (00–06) win rate", "— шаршап ойнайсың.": "— you play tired.", "Қатарынан 2 жеңілістен кейінгі ойында жеңіс": "After 2 losses in a row win rate", "Тильт — үзіліс жаса.": "Tilt — take a break.", "жеңіс. Бұл геройды уақытша қой.": "wins. Shelve this hero for a while.", "Орташа KDA": "Average KDA", "— төмен. Ұрысқа командамен бірге кір, жалғыз жүрме.": "— low. Fight with your team, don't roam alone.", "Коуч": "Coach", "Керемет деңгей": "Excellent", "Жақсы деңгей": "Good", "Орташа деңгей": "Average", "Әлсіз деңгей": "Weak", "Соңғы 20 ойын: жеңіс, KDA, өлім бойынша": "Last 20 games: wins, KDA, deaths", "алдыңғы 20:": "previous 20:", "Ойын ұтқызатын әдеттер": "Habits that cost you games", "Қайталанатын қате табылмады — осылай жалғастыр.": "No recurring mistakes — keep it up.", "Апта мақсаты": "Weekly focus", "Мақсат ету": "Set as goal", "Мақсат қойылды": "Goal set", "ойын орындалды": "games done", "Келесі ойындардан бастап есептеледі": "Counts from your next games", "25 ойын": "25 games", "50 ойын": "50 games", "100 ойын": "100 games", "Форма · 10 ойындық жеңіс сызығы": "Form · 10-game win rate", "Рөлдер": "Roles", "Орман": "Jungle", "Про ойындар · тікелей": "Pro games · live", "Ең жоғары MMR ойындары · тікелей": "Top MMR games · live", "Қазір тікелей ойын жоқ.": "No live games right now."});
+Object.assign(I18N.ru,{"Терзатель өлді": "Терзатель убит", "Терзатель қайта шығады": "Терзатель появится", "Рошан №": "Рошан №", "түсіреді:": "дроп:", "Қарсылас ульттары": "Ульты соперника", "Пик бетінде қарсыластарды қос — олардың ульты мен бай-бэгін осы жерден бақылайсың.": "Добавь соперников на вкладке Пик — здесь будешь следить за их ультами и байбеком.", "Ульт деңгейі:": "Уровень ульты:", "авто": "авто", "Жау ульт қолданса немесе бай-бэк алса — бас. Дайын болғанда діріл береді.": "Жми, когда враг использовал ульту или байбек. Когда будет готово — вибрация.", "Ульт қысқа — бақылау керек емес": "Короткий КД — следить не нужно", "Бай-бэк": "Байбек", "Барлығын тазалау": "Очистить всё", "ДАЙЫН": "ГОТОВО", "бай-бэк": "байбек", "⏳ соңында ал": "⏳ бери последним", "— қауіп:": "— угроза:", "🔒 ерте алуға болады": "🔒 можно брать рано"});
+Object.assign(I18N.en,{"Терзатель өлді": "Tormentor died", "Терзатель қайта шығады": "Tormentor respawns", "Рошан №": "Roshan #", "түсіреді:": "drops:", "Қарсылас ульттары": "Enemy ultimates", "Пик бетінде қарсыластарды қос — олардың ульты мен бай-бэгін осы жерден бақылайсың.": "Add enemies on the Pick tab — track their ultimates and buybacks here.", "Ульт деңгейі:": "Ult level:", "авто": "auto", "Жау ульт қолданса немесе бай-бэк алса — бас. Дайын болғанда діріл береді.": "Tap when an enemy uses their ult or buyback. Vibrates when it's ready.", "Ульт қысқа — бақылау керек емес": "Short cooldown — no need to track", "Бай-бэк": "Buyback", "Барлығын тазалау": "Clear all", "ДАЙЫН": "READY", "бай-бэк": "buyback", "⏳ соңында ал": "⏳ pick late", "— қауіп:": "— risk:", "🔒 ерте алуға болады": "🔒 safe early pick"});
 const I18MAP={}, I18RE={};
 function trStr(t){
   if(LANG==='kk'||!I18N[LANG]) return t;
@@ -2450,7 +2469,7 @@ function renderPatch(){
     <div class="gt">Заттар мен механика</div><ul class="why" style="margin:4px 0 0;padding-left:18px">${P42AITEM.map(x=>`<li style="margin:3px 0">${x}</li>`).join('')}</ul></details>`;
   box.querySelectorAll('.pch').forEach(b=>b.onclick=()=>{ HG=+b.dataset.id; LS.set('hg',HG); buzz(8); renderGuide(); document.getElementById('hguide').scrollIntoView({behavior:RM?'auto':'smooth',block:'start'}); });
 }
-function renderMeta(){ renderPatch(); renderTimer(); renderGuide(); renderMyHeroes(); renderTiers(); renderLive(); }
+function renderMeta(){ renderPatch(); renderTimer(); renderCds(); renderGuide(); renderMyHeroes(); renderTiers(); renderLive(); }
 /* ---------- CAPTAIN'S MODE жаттығу (кезек шамамен 7.3x: 7 бан · 2 пик · 3 бан · 6 пик · 4 бан · 2 пик) ---------- */
 const CMSEQ=[['b','A'],['b','B'],['b','B'],['b','A'],['b','A'],['b','B'],['b','B'],['p','A'],['p','B'],['b','A'],['b','A'],['b','B'],
   ['p','B'],['p','A'],['p','A'],['p','B'],['p','B'],['p','A'],['b','A'],['b','B'],['b','B'],['b','A'],['p','A'],['p','B']];
@@ -2651,24 +2670,83 @@ function tEvents(t){
     {k:'lt',n:'Лотос',at:nextEvery(t,180,180),c:'#F28BC0'},
     {k:'dn',n:(Math.floor(Math.max(t,0)/300)%2?'Күн':'Түн'),at:nextEvery(t,0,300),c:'#9AA4B8'}];
   if(t<900) ev.push({k:'tr',n:'Терзатель (Greater Horn)',at:900,c:'#D9584A',big:1});
+  if(TMR&&TMR.torm!=null&&t<TMR.torm+600) ev.push({k:'tq',n:'Терзатель қайта шығады',at:TMR.torm+600,c:'#D9584A',big:1});
   if(LS.get('stk')&&t>=60) ev.push({k:'st',n:'Стак (лагерьді тарт)',at:Math.floor((t+7)/60)*60+53,c:'#9FE3B5'});
   if(TMR&&TMR.rosh!=null){ const d=TMR.rosh;
-    if(t<d+300) ev.push({k:'ag',n:'Aegis бітеді',at:d+300,c:'#E3B23C'});
+    if(t<d+300) ev.push({k:'ag',n:'Aegis бітеді',at:d+300,c:'#E3B23C',big:1});
     if(t<d+480) ev.push({k:'r1',n:'Рошан — ерте уақыт',at:d+480,c:'#4FB477',big:1});
     else if(t<d+660) ev.push({k:'r2',n:'Рошан — соңғы уақыт',at:d+660,c:'#4FB477',big:1}); }
   return ev.sort((a,b)=>a.at-b.at);
+}
+
+/* ---------- РОШАН ДРОП ---------- */
+const ROSHDROP=n=>n<=1?'Aegis':n===2?'Aegis + Cheese':'Aegis + Cheese + Aghanim\'s Blessing / Refresher Shard';
+/* ---------- ҚАРСЫЛАС УЛЬТЫ МЕН БАЙ-БЭК ТРЕКЕРІ ----------
+   Ульт кулдауны: dotaconstants (abilities.json), деңгей 1/2/3. Octarine, талант, Aghanim ескерілмейді. */
+const ULTCD={"1":["Mana Void",[100,85,70],"antimage_mana_void"],"2":["Culling Blade",[80,75,70],"axe_culling_blade"],"3":["Fiend's Grip",[125,110,95],"bane_fiends_grip"],"4":["Rupture",[75,70,65],"bloodseeker_rupture"],"5":["Freezing Field",[110,100,90],"crystal_maiden_freezing_field"],"7":["Echo Slam",[125,115,105],"earthshaker_echo_slam"],"8":["Omnislash",[120],"juggernaut_omni_slash"],"9":["Moonlight Shadow",[120,110,100],"mirana_invis"],"11":["Requiem of Souls",[120,110,100],"nevermore_requiem"],"10":["Morph",[125,90,55],"morphling_replicate"],"13":["Dream Coil",[80,75,70],"puck_dream_coil"],"15":["Eye of the Storm",[80,70,60],"razor_eye_of_the_storm"],"16":["Epicenter",[120,110,100],"sandking_epicenter"],"18":["God's Strength",[110,105,100],"sven_gods_strength"],"20":["Nether Swap",[46,38,30],"vengefulspirit_nether_swap"],"21":["Focus Fire",[50,40,30],"windrunner_focusfire"],"22":["Thundergod's Wrath",[130],"zuus_thundergods_wrath"],"23":["Ghostship",[90,80,70],"kunkka_ghostship"],"25":["Laguna Blade",[70,60,50],"lina_laguna_blade"],"31":["Chain Frost",[100,80,60],"lich_chain_frost"],"26":["Finger of Death",[110,70,30],"lion_finger_of_death"],"27":["Fowl Play",[120],"shadow_shaman_fowl_play"],"29":["Ravage",[150,145,140],"tidehunter_ravage"],"30":["Death Ward",[100,90,80],"witch_doctor_death_ward"],"33":["Black Hole",[180,170,160],"enigma_black_hole"],"34":["Keen Conveyance",[50],"tinker_keen_teleport"],"36":["Reaper's Scythe",[95],"necrolyte_reapers_scythe"],"37":["Chaotic Offering",[165],"warlock_rain_of_chaos"],"38":["Primal Roar",[90,75,60],"beastmaster_primal_roar"],"39":["Sonic Wave",[105,90,75],"queenofpain_sonic_wave"],"40":["Noxious Plague",[100,90,80],"venomancer_noxious_plague"],"41":["Chronosphere",[155,145,135],"faceless_void_chronosphere"],"42":["Reincarnation",[180,150,120],"skeleton_king_reincarnation"],"43":["Exorcism",[145,135,125],"death_prophet_exorcism"],"44":["Blur",[45],"phantom_assassin_blur"],"47":["Viper Strike",[50,40,30],"viper_viper_strike"],"48":["Eclipse",[105],"luna_eclipse"],"49":["Elder Dragon Form",[100],"dragon_knight_elder_dragon_form"],"50":["Nothl Projection",[70,60,50],"dazzle_nothl_projection"],"51":["Hookshot",[60,45,30],"rattletrap_hookshot"],"53":["Wrath of Nature",[85],"furion_wrath_of_nature"],"54":["Infest",[80,65,50],"life_stealer_infest"],"55":["Wall of Replica",[80],"dark_seer_wall_of_replica"],"56":["Burning Army",[70],"clinkz_burning_army"],"57":["Guardian Angel",[100,90,80],"omniknight_guardian_angel"],"60":["Dark Ascension",[140,135,130],"night_stalker_darkness"],"61":["Insatiable Hunger",[45,40,35,30],"broodmother_insatiable_hunger"],"63":["Time Lapse",[70,55,40],"weaver_time_lapse"],"64":["Macropyre",[90,80,70],"jakiro_macropyre"],"65":["Flaming Lasso",[90,75,60],"batrider_flaming_lasso"],"66":["Hand of God",[150,130,110],"chen_hand_of_god"],"67":["Haunt",[160,150,140],"spectre_haunt"],"69":["Doom",[140,130,120],"doom_bringer_doom"],"68":["Ice Blast",[50,45,40],"ancient_apparition_ice_blast"],"70":["Enrage",[60,45,30],"ursa_enrage"],"71":["Nether Strike",[75,55,35],"spirit_breaker_nether_strike"],"72":["Call Down",[75,65,55],"gyrocopter_call_down"],"73":["Chemical Rage",[60],"alchemist_chemical_rage"],"74":["Chaos Meteor",[50],"invoker_chaos_meteor"],"75":["Global Silence",[120],"silencer_global_silence"],"76":["Sanity's Eclipse",[140,130,120],"obsidian_destroyer_sanity_eclipse"],"77":["Wolf Bite",[105,95,85],"lycan_wolf_bite"],"78":["Primal Split",[140,130,120],"brewmaster_primal_split"],"79":["Demonic Purge",[70,65,60],"shadow_demon_demonic_purge"],"80":["True Form",[60,55,50],"lone_druid_true_form"],"81":["Phantasm",[85,80,75],"chaos_knight_phantasm"],"83":["Overgrowth",[110,100,90],"treant_overgrowth"],"85":["Ceaseless Dirge",[480],"undying_ceaseless_dirge"],"87":["Static Storm",[100,85,70],"disruptor_static_storm"],"88":["Vendetta",[80,70,60],"nyx_assassin_vendetta"],"89":["Song of the Siren",[160,130,100],"naga_siren_song_of_the_siren"],"90":["Spirit Form",[85,80,75],"keeper_of_the_light_spirit_form"],"91":["Relocate",[90,80,70],"wisp_relocate"],"92":["Summon Familiars",[120,110,100],"visage_summon_familiars"],"93":["Shadow Dance",[50,40,30],"slark_shadow_dance"],"94":["Stone Gaze",[90],"medusa_stone_gaze"],"95":["Battle Trance",[90,80,70],"troll_warlord_battle_trance"],"96":["Stampede",[100,95,90],"centaur_stampede"],"97":["Reverse Polarity",[115],"magnataur_reverse_polarity"],"101":["Mystic Flare",[55,35,15],"skywrath_mage_mystic_flare"],"102":["Borrowed Time",[85,75,65],"abaddon_borrowed_time"],"103":["Earth Splitter",[100,95,90],"elder_titan_earth_splitter"],"104":["Duel",[60,55,50],"legion_commander_duel"],"107":["Magnetize",[100,90,80],"earth_spirit_magnetize"],"109":["Sunder",[110,75,40],"terrorblade_sunder"],"110":["Supernova",[120],"phoenix_supernova"],"111":["False Promise",[110,85,60],"oracle_false_promise"],"105":["Minefield Sign",[60],"techies_minefield_sign"],"112":["Winter's Curse",[100,90,80],"winter_wyvern_winters_curse"],"113":["Tempest Double",[60,55,50],"arc_warden_tempest_double"],"108":["Fiend's Gate",[115,105,95],"abyssal_underlord_dark_portal"],"114":["Wukong's Command",[100,90,80],"monkey_king_wukongs_command"],"120":["Rolling Thunder",[100,90,80],"pangolier_gyroshell"],"119":["Terrorize",[100,90,80],"dark_willow_terrorize"],"121":["Soulbind",[70,65,60],"grimstroke_soul_chain"],"129":["Arena Of Blood",[105,95,85],"mars_arena_of_blood"],"128":["Mortimer Kisses",[120,110,100],"snapfire_mortimer_kisses"],"123":["Sharpshooter",[45],"hoodwink_sharpshooter"],"135":["Solar Guardian",[110,100,90],"dawnbreaker_solar_guardian"],"136":["Unleash",[80,70,60],"marci_unleash"],"137":["Pulverize",[45,40,35],"primal_beast_pulverize"],"138":["Pierce the Veil",[75,60,45],"muerta_pierce_the_veil"],"131":["Wheel of Wonder",[90,80,70],"ringmaster_wheel"],"150":["The Howling Mass",[110,100,90],"bex_howling_mass"]};
+const BBCD=480; let CDT=LS.get('cdt')||[], CDI=0;
+function ultLvl(){ const t=TMR?gameT():null; return t==null?2:t<1080?1:t<1680?2:3; } // 18 мин / 28 мин шамамен
+function renderCds(){
+  const box=document.getElementById('cds'); if(!box) return;
+  const fs=foeHeroes(); CDT=CDT.filter(c=>c.end>Date.now()-60000);
+  if(!fs.length){ box.innerHTML=`<div class="card cdc"><h3>Қарсылас ульттары</h3><p class="why" style="margin:4px 0 0">Пик бетінде қарсыластарды қос — олардың ульты мен бай-бэгін осы жерден бақылайсың.</p></div>`; return; }
+  const lv=LS.get('cdlv')||0, L=lv||ultLvl();
+  box.innerHTML=`<div class="card cdc"><div class="cdh"><h3>Қарсылас ульттары</h3><button class="chip" id="cdLv">Ульт деңгейі: ${lv?L:'авто ('+L+')'}</button></div>
+    <p class="why" style="margin:2px 0 8px">Жау ульт қолданса немесе бай-бэк алса — бас. Дайын болғанда діріл береді.</p>
+    <div class="cdg">${fs.map(f=>{ const u=ULTCD[f.id], uc=CDT.find(c=>c.hid===f.id&&c.k==='u'), bc=CDT.find(c=>c.hid===f.id&&c.k==='b');
+      const cell=(k,c,lab,img,dis)=>`<button class="cdb${c&&c.end>Date.now()?' run':c?' rdy':''}" data-h="${f.id}" data-k="${k}" ${dis?'disabled':''}>${img}<span class="cdn">${lab}</span><b class="cdt" data-end="${c?c.end:0}">${c?'':'—'}</b></button>`;
+      return `<div class="cdr"><img class="cdp" src="${f.img}" alt="" title="${f.localized_name}">
+        ${u?cell('u',uc,u[0],`<img class="cda" src="https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/abilities/${u[2]}.png" alt="" loading="lazy" onerror="this.style.visibility='hidden'">`):`<div class="cdb na"><span class="cdn">Ульт қысқа — бақылау керек емес</span></div>`}
+        ${cell('b',bc,'Бай-бэк','<i class="cdbb">BB</i>').replace('class="cdb','class="cdb bb')}</div>`; }).join('')}</div>
+    ${CDT.length?'<button class="chip" id="cdClr" style="margin-top:8px">Барлығын тазалау</button>':''}</div>`;
+  box.querySelectorAll('.cdb[data-h]').forEach(b=>b.onclick=()=>{ const hid=+b.dataset.h, k=b.dataset.k, f=BYID[hid];
+    const ex=CDT.find(c=>c.hid===hid&&c.k===k); if(ex&&ex.end>Date.now()){ CDT=CDT.filter(c=>c!==ex); LS.set('cdt',CDT); buzz(6); renderCds(); return; }
+    const u=ULTCD[hid], cd=k==='b'?BBCD:(u[1][Math.min(u[1].length,L)-1]||u[1][0]);
+    CDT=CDT.filter(c=>!(c.hid===hid&&c.k===k)); CDT.push({hid,k,end:Date.now()+cd*1000,n:(f?f.localized_name:'')+' — '+(k==='b'?'бай-бэк':u[0])});
+    LS.set('cdt',CDT); buzz(14); toast((f?f.localized_name:'')+': '+(k==='b'?'бай-бэк':u[0])+' · '+fmt(cd)); renderCds(); });
+  const lb=document.getElementById('cdLv'); if(lb) lb.onclick=()=>{ LS.set('cdlv',(lv+1)%4); renderCds(); };
+  const cl=document.getElementById('cdClr'); if(cl) cl.onclick=()=>{ CDT=[]; LS.set('cdt',CDT); renderCds(); };
+  tickCds(); clearInterval(CDI); if(CDT.length) CDI=setInterval(tickCds,500);
+}
+function tickCds(){
+  const now=Date.now(); let fired=false;
+  CDT.forEach(c=>{ if(!c.w&&c.end<=now){ c.w=1; fired=true; buzz([70,50,70]); toast('✅ '+c.n+' — ДАЙЫН'); }
+    else if(!c.w15&&c.end-now<=15000&&c.end>now){ c.w15=1; buzz(30); toast(c.n+' — 15 сек'); } });
+  if(fired) LS.set('cdt',CDT);
+  document.querySelectorAll('.cdt[data-end]').forEach(e=>{ const end=+e.dataset.end; if(!end) return; const l=(end-now)/1000;
+    e.textContent=l>0?fmt(l):'ДАЙЫН'; const b=e.closest('.cdb'); if(b){ b.classList.toggle('run',l>0); b.classList.toggle('rdy',l<=0); } });
+  if(!CDT.some(c=>c.end>now-60000)) clearInterval(CDI);
+}
+if((LS.get('cdt')||[]).some(c=>c.end>Date.now())) CDI=setInterval(tickCds,1000);
+/* ---------- ПИК ТӘРТІБІ: геройды қаншалықты оңай контрпиктейді ---------- */
+let VULN=null;
+function vulnInit(){
+  if(VULN) return VULN; const ids=MU7.ids, v={};
+  ids.forEach(h=>{ const a=ids.map(c=>adv7(c,h)).filter(x=>x!=null).sort((x,y)=>y-x).slice(0,5); v[h]=a.length?a.reduce((s,x)=>s+x,0)/a.length:0; });
+  const sorted=Object.values(v).sort((a,b)=>a-b), q=p=>sorted[Math.floor(p*(sorted.length-1))];
+  return VULN={v,lo:q(.3),hi:q(.75)};
+}
+function pickOrder(h){
+  if(S.foe.length>=5) return '';
+  const V=vulnInit(), x=V.v[h.id]; if(x==null) return '';
+  if(x>=V.hi){ const taken=new Set([...S.foe,...S.mine]);
+    const th=MU7.ids.filter(c=>!taken.has(c)&&c!==h.id).map(c=>({c,a:adv7(c,h.id)})).filter(o=>o.a!=null).sort((a,b)=>b.a-a.a).slice(0,2).map(o=>BYID[o.c]).filter(Boolean);
+    return ` · <span class="pko late" title="${th.map(t=>t.localized_name).join(', ')}">⏳ соңында ал${th.length?' — қауіп: '+th.map(t=>t.localized_name).join(', '):''}</span>`; }
+  if(x<=V.lo) return ' · <span class="pko safe">🔒 ерте алуға болады</span>';
+  return '';
 }
 function renderTimer(){
   const box=document.getElementById('timer'); if(!box) return;
   const on=!!TMR, t=gameT();
   box.innerHTML=`<div class="card tmr"><div class="clk" id="clk">${on?fmt(t):'0:00'}</div>
-    <div class="tbtn">${on?`<button class="chip" data-a="m">−10с</button><button class="chip" data-a="p">+10с</button><button class="chip gold" data-a="r">Рошан өлді</button><button class="chip" data-a="x">Тоқтату</button>`
+    <div class="tbtn">${on?`<button class="chip" data-a="m">−10с</button><button class="chip" data-a="p">+10с</button><button class="chip gold" data-a="r">Рошан өлді${TMR.rn?' ('+TMR.rn+')':''}</button><button class="chip" data-a="q">Терзатель өлді</button><button class="chip" data-a="x">Тоқтату</button>`
       :`<button class="btn gold" data-a="s">▶ Горн — бастау (0:00)</button>`}<button class="chip${LS.get('stk')?' on':''}" data-a="k">⛺ Стак ескерту</button></div>
-    <div id="evs"></div><p class="why" style="margin:8px 0 0">Оқиғадан 15 сек бұрын діріл мен хабар. Уақыт ойыннан қашықтаса — ±10с.</p></div>`;
+    ${on&&TMR.rn?`<p class="rdrop">Рошан №${TMR.rn+1} түсіреді: <b>${ROSHDROP(TMR.rn+1)}</b></p>`:''}<div id="evs"></div><p class="why" style="margin:8px 0 0">Оқиғадан 15 сек бұрын діріл мен хабар. Уақыт ойыннан қашықтаса — ±10с.</p></div>`;
   box.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{ const a=b.dataset.a; buzz(10);
     if(a==='s'){ TMR={t0:Date.now(),rosh:null}; TMRW={}; }
     if(a==='m') TMR.t0+=10000; if(a==='p') TMR.t0-=10000;
-    if(a==='r'){ TMR.rosh=gameT(); toast('Рошан: '+fmt(TMR.rosh+480)+' – '+fmt(TMR.rosh+660)); }
+    if(a==='r'){ TMR.rosh=gameT(); TMR.rn=(TMR.rn||0)+1; toast('Рошан №'+TMR.rn+': '+ROSHDROP(TMR.rn)+' · келесі '+fmt(TMR.rosh+480)+' – '+fmt(TMR.rosh+660)); }
+    if(a==='q'){ TMR.torm=gameT(); toast('Терзатель: '+fmt(TMR.torm+600)); }
     if(a==='x'){ TMR=null; }
     if(a==='k'){ LS.set('stk',!LS.get('stk')); toast(LS.get('stk')?'Стак ескерту қосулы (xx:53)':'Стак ескерту өшірулі'); }
     LS.set('tmr',TMR); renderTimer(); });
@@ -2714,7 +2792,7 @@ function renderRecs(){
     const pos=posOf(x.h).join(' / ')||x.h.roles.slice(0,2).map(r=>ROLEKK[r]||r).join(' · ');
     b.innerHTML=`<img class="por" src="${x.h.img}" alt="" loading="lazy">
       <div class="info"><div class="nm">${x.h.localized_name}${has(FAV,x.h)?' <span style="color:var(--gold)">★</span>':''}</div>
-      <div class="rl"><b style="color:var(--gold);font-weight:600">${pos}</b>${good?' — '+good:''}${x.cmb?' · комбо: '+x.cmb:x.syn>=3.5?' · байланыс ✓':''}${patchTag(x.h)}${MYH[x.h.id]?` · <span class="myt">★ сенікі ${(MYH[x.h.id].wr*100).toFixed(0)}%</span>`:''}${warn}</div>
+      <div class="rl"><b style="color:var(--gold);font-weight:600">${pos}</b>${good?' — '+good:''}${x.cmb?' · комбо: '+x.cmb:x.syn>=3.5?' · байланыс ✓':''}${patchTag(x.h)}${pickOrder(x.h)}${MYH[x.h.id]?` · <span class="myt">★ сенікі ${(MYH[x.h.id].wr*100).toFixed(0)}%</span>`:''}${warn}</div>
       <div class="vsr">${hasAlly?`<span class="vlb">Қарсы ${x.score>0?'+':''}${x.score.toFixed(1)}%</span>`:''}${vs}</div>${al}
       <div class="bar"><i data-w="${Math.min(100,Math.abs(val)/max*100).toFixed(1)}" style="width:0"></i></div></div>
       <div class="val" data-to="${val.toFixed(2)}">${fmtPct(0)}</div>`;
