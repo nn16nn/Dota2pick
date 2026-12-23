@@ -812,7 +812,6 @@ try{ if(sessionStorage.getItem('d2s')) document.getElementById('splash').classNa
 
     <div class="drow"><button class="chip" id="dPhoto">📷 Фотодан</button><button class="chip" id="dShare">⤴ Драфтпен бөлісу</button><button class="chip" id="dClear">✕ Тазалау</button></div>
     <div id="winbox"></div>
-    <div id="plan"></div>
     <div id="ctrit"></div>
     <div id="lane"></div>
 
@@ -955,7 +954,7 @@ try{ if(sessionStorage.getItem('d2s')) document.getElementById('splash').classNa
 </div>
 
 <script>
-const V='8.2';
+const V='8.3';
 const CDN='https://cdn.cloudflare.steamstatic.com';
 const API='https://api.opendota.com/api';
 const IMG=n=>CDN+'/apps/dota2/images/dota_react/items/'+n+'.png';
@@ -2103,7 +2102,7 @@ let BTOK=0;
 function board(){
   // алдымен көрінетін бөлік (ұяшықтар, жеңіс, ұсыныс), қалғаны келесі кадрларда — интерфейс тұрып қалмайды
   const tok=++BTOK, run=f=>{ try{ f(); }catch(e){ console.error(e); } };
-  [()=>slots('mine'),()=>slots('foe'),renderWin,renderPlan,renderCtrItems,renderRecs].forEach(run);
+  [()=>slots('mine'),()=>slots('foe'),renderWin,renderCtrItems,renderRecs].forEach(run);
   const rest=[renderLane,renderPickItems];
   const next=()=>{ if(tok!==BTOK||!rest.length) return; run(rest.shift()); setTimeout(next,0); };
   requestAnimationFrame(()=>setTimeout(next,0));
@@ -2350,43 +2349,6 @@ function renderWin(){
 const EARLY=new Set(['Ursa','Lycan','Broodmother','Chen','Beastmaster','Huskar','Viper','Batrider','Bounty Hunter','Bloodseeker','Night Stalker','Clockwerk','Spirit Breaker','Razor','Venomancer','Undying','Leshrac','Pudge','Lina','Bristleback','Dragon Knight','Legion Commander','Monkey King','Mars','Primal Beast','Visage','Enchantress','Nature\'s Prophet','Death Prophet','Jakiro','Shadow Shaman','Lion','Tusk','Earthshaker','Windranger','Queen of Pain','Templar Assassin','Storm Spirit','Ember Spirit','Puck','Kunkka','Tidehunter','Centaur Warrunner','Axe','Pangolier','Hoodwink','Marci','Snapfire','Dawnbreaker','Wraith King','Ringmaster','Kez']);
 const LATE=new Set(['Spectre','Medusa','Anti-Mage','Naga Siren','Phantom Lancer','Terrorblade','Arc Warden','Faceless Void','Morphling','Alchemist','Slark','Gyrocopter','Luna','Troll Warlord','Phantom Assassin','Invoker','Tinker','Sven','Muerta','Weaver','Drow Ranger','Sniper','Chaos Knight','Lifestealer','Juggernaut','Outworld Destroyer','Silencer','Enigma','Wraith King','Void Spirit','Meepo','Lone Druid','Ancient Apparition','Necrophos','Dark Willow','Razor']);
 const tim=h=>(EARLY.has(h.localized_name)?1:0)-(LATE.has(h.localized_name)?1:0);
-function curve(team){ // ерте / орта / кеш күші 0..1
-  if(!team.length) return [.5,.5,.5];
-  const t=team.reduce((a,h)=>a+tim(h),0)/team.length; // -1..1
-  return [.5+t*.35,.5+.08*(1-Math.abs(t)),.5-t*.35];
-}
-function renderPlan(){
-  const box=document.getElementById('plan'); if(!box) return;
-  const me=S.mine.map(id=>BYID[id]).filter(Boolean), fs=foeHeroes();
-  if(me.length<2&&!(me.length&&fs.length)){ box.innerHTML=''; return; }
-  const a=curve(me), b=curve(fs), ph=['0–20 мин','20–35 мин','35+ мин'];
-  const d=a.map((x,i)=>x-b[i]), best=d.indexOf(Math.max(...d));
-  const plan=best===0?'Ерте ойын сенікі: 10–20 мин топ болып ганк жаса, 15:00-де Терзательді ал да супер-криптермен итер. 30 минутқа дейін аяқтауға тырыс.'
-    :best===2?'Кеш ойын сенікі: линияда қауіпсіз фарм, ерте драканы болдырма, мұнараларды қорға. 35+ минутта Рошан мен Aegis-пен шеш.'
-    :'Орта ойын сенікі: 1–2 негізгі затыңды (Blink, BKB) 20 минутқа жинап, 20–35 минут аралығында драка іздеп, Рошанды ал.';
-  // драфт кемшілігі
-  const t=me.map(tagsOf), cnt=f=>t.filter(f).length, gaps=[];
-  if(me.length>=3){
-    if(!cnt(x=>x.init)) gaps.push('Бастама жоқ — Blink алатын геройға Blink, не Magnus/Tidehunter/Enigma ал.');
-    if(cnt(x=>x.lock)<1) gaps.push('Стан/байлау аз — Rod of Atos, Scythe of Vyse не Abyssal Blade қажет.');
-    if(!cnt(x=>x.magic)) gaps.push('Тек физикалық зиян — қарсылас броня жинаса тоқтайды: Desolator / Assault Cuirass.');
-    if(!cnt(x=>x.phys)) gaps.push('Тек сиқыр зияны — қарсылас BKB/Pipe алса әлсірейсің: кеш ойынды созба.');
-    if(!cnt(x=>x.push)&&best!==2) gaps.push('Итеретін герой жоқ — мұнараны Терзатель мүйізімен (Greater Horn) және смокпен бұз.');
-  }
-  // ең қауіпті қарсылас
-  let danger=null, dv=-1e9;
-  fs.forEach(f=>{ let v=0; me.forEach(m=>{ v+=ctr(m.localized_name).get(f.localized_name)||0; }); v+=patchMod(f); if(v>dv){ dv=v; danger=f; } });
-  const thr=THREATS.filter(T=>fs.filter(f=>has(T.list,f)).length>=(T.id==='magic'||T.id==='phys'?3:1)).slice(0,3);
-  const bar=(v,c)=>`<i style="height:${Math.round(18+v*40)}px;background:${c}"></i>`;
-  box.innerHTML=`<div class="card gp"><h3>Ойын жоспары</h3>
-    <div class="cv">${ph.map((p,i)=>`<div class="cvc${i===best?' on':''}"><div class="cvb">${bar(a[i],'var(--rad)')}${fs.length?bar(b[i],'var(--dire)'):''}</div><small>${p}</small></div>`).join('')}</div>
-    <p class="gpt">${plan}</p>
-    ${danger&&me.length?`<p class="gpl"><b class="gl">Басты қауіп:</b> <span>${danger.localized_name}</span> — <span>драка басында соны фокус қыл немесе бірінші байла.</span></p>`:''}
-    ${thr.length?`<div class="gpth">${thr.map(T=>`<span class="ghip" title="${T.why}"><b>${T.ttl}</b> → ${T.items.slice(0,2).join(', ')}</span>`).join('')}</div>`:''}
-    ${gaps.length?`<ul class="gpg">${gaps.slice(0,3).map(g=>`<li>${g}</li>`).join('')}</ul>`:''}
-  </div>`;
-}
-
 /* ---------- КОНТРПИК ЗАТТАР (Таңдау беті): қарсылас командасына қарсы ең пайдалы заттар ---------- */
 let CIF=LS.get('cif')||'all';
 function ctrItemsFor(fs){
