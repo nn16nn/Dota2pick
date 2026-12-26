@@ -778,6 +778,20 @@ input[type=search],input[type=text],#hgQ,#cmQ{background:var(--s2)!important;bor
 .plc em{display:inline-block;font-style:normal;font-size:11px;margin:4px 4px 0 0;padding:2px 7px;border-radius:6px;background:var(--s2)}
 .plc em.bad{color:var(--dire)}.plc em.warn{color:var(--imba)}.plc em.good{color:var(--rad)}
 .midr{display:flex;gap:6px;margin:4px 0 10px}.midr input{flex:1;min-width:0;background:var(--s2);border:1px solid var(--line);border-radius:10px;padding:9px 12px;color:var(--txt);font:inherit;font-size:14px}
+
+/* связкалар */
+.duc .chips{margin:0 0 8px}.duc .srch{width:100%;margin:0}
+.dul{display:flex;flex-direction:column;gap:6px}
+.duo{display:grid;grid-template-columns:auto 1fr auto 34px;gap:9px;align-items:center;padding:7px 8px;border-radius:10px;background:var(--panel);border:1px solid var(--line);animation:fadeUp .35s both;animation-delay:calc(var(--i)*25ms)}
+.duh{display:flex}.duh img{width:44px;height:25px;object-fit:cover;border-radius:5px;background:#0B0F18;border:2px solid var(--panel)}.duh img+img{margin-left:-8px}
+.dun{min-width:0}.dun b{display:block;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dun small{display:block;font-size:11px;color:var(--imba);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.duo em{font-style:normal;font-weight:700;font-size:14px}.duo em.gw{color:var(--rad)}
+.dua{width:32px;height:32px;border-radius:9px;border:1px solid var(--line);background:var(--s2);color:var(--txt);font-size:18px;line-height:1}
+.dpr{display:grid;grid-template-columns:48px 1fr;gap:8px;align-items:center;margin-top:6px}
+.dpm{width:48px;height:27px;border-radius:5px;object-fit:cover}
+.dpl{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+.dpb{display:flex;flex-direction:column;align-items:stretch;padding:0;border-radius:8px;overflow:hidden;border:1px solid var(--line);background:var(--panel);color:var(--txt);min-width:0}
+.dpb img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}.dpb span{font-size:10.5px;padding:2px 4px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dpb em{font-style:normal;font-size:10.5px;color:var(--rad);padding:0 4px 3px;font-weight:600}
 </style>
 </head>
 <body>
@@ -812,6 +826,7 @@ try{ if(sessionStorage.getItem('d2s')) document.getElementById('splash').classNa
 
     <div class="drow"><button class="chip" id="dPhoto">📷 Фотодан</button><button class="chip" id="dShare">⤴ Драфтпен бөлісу</button><button class="chip" id="dClear">✕ Тазалау</button></div>
     <div id="winbox"></div>
+    <div id="duop"></div>
     <div id="ctrit"></div>
     <div id="lane"></div>
 
@@ -842,11 +857,10 @@ try{ if(sessionStorage.getItem('d2s')) document.getElementById('splash').classNa
 
   <!-- МЕТА -->
   <section id="p-meta" class="page">
-    <div class="sec"><h2>Ойын таймері</h2><span class="hint" id="tmrHint">горнда баста</span></div>
-    <div id="timer"></div>
-    <div id="cds"></div>
     <div class="sec"><h2>Герой анықтамасы</h2><span class="hint">кез келген герой</span></div>
     <div id="hguide"></div>
+    <div class="sec"><h2>Связкалар</h2><span class="hint">бірге күшті геройлар</span></div>
+    <div id="duo"></div>
     <div id="myh"></div>
     <div id="live"></div>
     <div class="sec"><h2>Мета 7.42a</h2><button class="mref" id="metaRef"><i>⟳</i><span>Метаны жаңарту</span></button></div>
@@ -954,7 +968,7 @@ try{ if(sessionStorage.getItem('d2s')) document.getElementById('splash').classNa
 </div>
 
 <script>
-const V='8.3';
+const V='8.4';
 const CDN='https://cdn.cloudflare.steamstatic.com';
 const API='https://api.opendota.com/api';
 const IMG=n=>CDN+'/apps/dota2/images/dota_react/items/'+n+'.png';
@@ -1400,6 +1414,8 @@ Object.assign(I18N.ru,{"Терзатель өлді": "Терзатель уби
 Object.assign(I18N.en,{"Терзатель өлді": "Tormentor died", "Терзатель қайта шығады": "Tormentor respawns", "Рошан №": "Roshan #", "түсіреді:": "drops:", "Қарсылас ульттары": "Enemy ultimates", "Пик бетінде қарсыластарды қос — олардың ульты мен бай-бэгін осы жерден бақылайсың.": "Add enemies on the Pick tab — track their ultimates and buybacks here.", "Ульт деңгейі:": "Ult level:", "авто": "auto", "Жау ульт қолданса немесе бай-бэк алса — бас. Дайын болғанда діріл береді.": "Tap when an enemy uses their ult or buyback. Vibrates when it's ready.", "Ульт қысқа — бақылау керек емес": "Short cooldown — no need to track", "Бай-бэк": "Buyback", "Барлығын тазалау": "Clear all", "ДАЙЫН": "READY", "бай-бэк": "buyback", "⏳ соңында ал": "⏳ pick late", "— қауіп:": "— risk:", "🔒 ерте алуға болады": "🔒 safe early pick"});
 Object.assign(I18N.ru,{"Оған қарсы:": "Против него:", "Өлімдердің көбі": "Больше всего смертей", "линия кезеңінде (0–10 мин)": "на линии (0–10 мин)", "орта ойында (10–25 мин)": "в мидгейме (10–25 мин)", "кеш ойында (25+ мин)": "в лейте (25+ мин)", "Линияда сақ бол, руна мен ганк уақытын бақыла.": "Осторожнее на линии, следи за рунами и ганками.", "Картаны жиі қара, жалғыз фармдама — варды қорғал.": "Чаще смотри на карту, не фарми один — держись под вардами.", "Кеште бір өлім = ойын. Позицияңды арттан ұста, бай-бэк ақшасын сақта.": "В лейте одна смерть = игра. Стой сзади, держи золото на байбек.", "Бетбұрыс сәті:": "Переломный момент:", "алтын айырмасы": "разница золота", "Бай-бэк:": "Байбек:", "TP аз қолданылды (": "Мало TP (", "рет) — ұрысқа телепортпен кешікпе.": "раз) — не опаздывай на драки.", "Сентри аз:": "Мало сентри:", "Жау вардтарын алу (деворд) үшін сентри қажет.": "Сентри нужны для деварда.", "Ұрысқа қатысу": "Участие в драках", "— командамен бірге жүр.": "— держись с командой.", "Ойыншылар · басып сол ойыншыны талда": "Игроки · нажми, чтобы разобрать игрока", "Аноним": "Аноним", "· жеңіс": "· победа", "🔍 Ойыншыларды тексеру (смурф, тильт, герой тәжірибесі)": "🔍 Проверить игроков (смурф, тильт, опыт на герое)", "Алтын айырмасы (сенің команда) · қызыл нүкте — сенің өлімің": "Разница золота (твоя команда) · красная точка — твоя смерть", "Көрсеткіштер": "Показатели", "Өлі уақыт": "Время мёртвым", "Стан": "Станы", "Стак": "Стаки", "Мұнараға зиян": "Урон по башням", "Емдеу": "Лечение", "Обс / Сентри": "Обс / Сентри", "10 мин крип": "Крипы к 10 мин", "Профиль жабық": "Профиль скрыт", "Жүктелмеді": "Не загрузилось", "Жаңа аккаунт (": "Новый аккаунт (", "ойын) — смурф болуы мүмкін": "игр) — возможно смурф", "— басты геройы (": "— его мейн (", "Кез келген матч ID — талдау": "Любой ID матча — разбор", "Матч ID енгіз": "Введи ID матча", "басқа ойыншы": "другой игрок", "Бұл матчта ойыншы деректері жоқ.": "В этом матче нет данных игрока.", "Сені ең көп өлтірген:": "Чаще всех тебя убивал:", "— тым көп.": "— слишком много.", "Линия ұтылды (10 мин):": "Линия проиграна (10 мин):", "Линияны ұттыңдар (10 мин):": "Линия выиграна (10 мин):", "Линия тең (10 мин):": "Линия ровная (10 мин):", "алтын, қарсы:": "золота, против:", "— осы кезде сенің өлімің:": "— твоих смертей в этот момент:", "WR — өте күшті": "WR — очень силён", "Тильт 🔻": "Тильт 🔻", "— бұл геройда сирек ойнайды": "— редко играет на этом герое"});
 Object.assign(I18N.en,{"Оған қарсы:": "Counter:", "Өлімдердің көбі": "Most deaths", "линия кезеңінде (0–10 мин)": "in lane (0–10 min)", "орта ойында (10–25 мин)": "in mid game (10–25 min)", "кеш ойында (25+ мин)": "in late game (25+ min)", "Линияда сақ бол, руна мен ганк уақытын бақыла.": "Be careful in lane, watch runes and ganks.", "Картаны жиі қара, жалғыз фармдама — варды қорғал.": "Check the map, don't farm alone — stay under wards.", "Кеште бір өлім = ойын. Позицияңды арттан ұста, бай-бэк ақшасын сақта.": "Late game one death = the game. Stay back, keep buyback gold.", "Бетбұрыс сәті:": "Turning point:", "алтын айырмасы": "gold swing", "Бай-бэк:": "Buyback:", "TP аз қолданылды (": "Few TP uses (", "рет) — ұрысқа телепортпен кешікпе.": "times) — don't be late to fights.", "Сентри аз:": "Few sentries:", "Жау вардтарын алу (деворд) үшін сентри қажет.": "Sentries are needed to deward.", "Ұрысқа қатысу": "Teamfight participation", "— командамен бірге жүр.": "— stick with your team.", "Ойыншылар · басып сол ойыншыны талда": "Players · tap to analyze a player", "Аноним": "Anonymous", "· жеңіс": "· win", "🔍 Ойыншыларды тексеру (смурф, тильт, герой тәжірибесі)": "🔍 Check players (smurf, tilt, hero experience)", "Алтын айырмасы (сенің команда) · қызыл нүкте — сенің өлімің": "Gold lead (your team) · red dot — your death", "Көрсеткіштер": "Stats", "Өлі уақыт": "Time dead", "Стан": "Stuns", "Стак": "Stacks", "Мұнараға зиян": "Tower damage", "Емдеу": "Healing", "Обс / Сентри": "Obs / Sentry", "10 мин крип": "CS at 10 min", "Профиль жабық": "Private profile", "Жүктелмеді": "Failed to load", "Жаңа аккаунт (": "New account (", "ойын) — смурф болуы мүмкін": "games) — maybe a smurf", "— басты геройы (": "— main hero (", "Кез келген матч ID — талдау": "Any match ID — analyze", "Матч ID енгіз": "Enter a match ID", "басқа ойыншы": "another player", "Бұл матчта ойыншы деректері жоқ.": "No player data in this match.", "Сені ең көп өлтірген:": "Killed you most:", "— тым көп.": "— too much.", "Линия ұтылды (10 мин):": "Lane lost (10 min):", "Линияны ұттыңдар (10 мин):": "Lane won (10 min):", "Линия тең (10 мин):": "Lane even (10 min):", "алтын, қарсы:": "gold, vs:", "— осы кезде сенің өлімің:": "— your deaths then:", "WR — өте күшті": "WR — very strong", "Тильт 🔻": "Tilt 🔻", "— бұл геройда сирек ойнайды": "— rarely plays this hero"});
+Object.assign(I18N.ru,{"Связкалар": "Связки", "бірге күшті геройлар": "сильные вместе", "Ең күшті": "Самые сильные", "⚡ Комболар": "⚡ Комбо", "Геройды ізде": "Найти героя", "Пайыз — бір командада ойнағанда жеңіс қаншаға өседі. ⚡ — белгілі комбо. «+» — екеуін командаға қосу.": "Процент — насколько растёт винрейт, когда они в одной команде. ⚡ — известное комбо. «+» — добавить обоих в команду.", "Табылмады": "Не найдено", "Біздің геройларға ең жақсы серік (жеңіс +%)": "Лучшие напарники для наших героев (+% к победе)", "командаға қосылды": "добавлен в команду"});
+Object.assign(I18N.en,{"Связкалар": "Hero duos", "бірге күшті геройлар": "strong together", "Ең күшті": "Strongest", "⚡ Комболар": "⚡ Combos", "Геройды ізде": "Search hero", "Пайыз — бір командада ойнағанда жеңіс қаншаға өседі. ⚡ — белгілі комбо. «+» — екеуін командаға қосу.": "Percent — how much win rate rises when they're on one team. ⚡ — known combo. “+” — add both to your team.", "Табылмады": "Nothing found", "Біздің геройларға ең жақсы серік (жеңіс +%)": "Best partners for our heroes (+% win)", "командаға қосылды": "added to team"});
 const I18MAP={}, I18RE={};
 function trStr(t){
   if(LANG==='kk'||!I18N[LANG]) return t;
@@ -2102,7 +2118,7 @@ let BTOK=0;
 function board(){
   // алдымен көрінетін бөлік (ұяшықтар, жеңіс, ұсыныс), қалғаны келесі кадрларда — интерфейс тұрып қалмайды
   const tok=++BTOK, run=f=>{ try{ f(); }catch(e){ console.error(e); } };
-  [()=>slots('mine'),()=>slots('foe'),renderWin,renderCtrItems,renderRecs].forEach(run);
+  [()=>slots('mine'),()=>slots('foe'),renderWin,renderDuoPick,renderCtrItems,renderRecs].forEach(run);
   const rest=[renderLane,renderPickItems];
   const next=()=>{ if(tok!==BTOK||!rest.length) return; run(rest.shift()); setTimeout(next,0); };
   requestAnimationFrame(()=>setTimeout(next,0));
@@ -2455,7 +2471,7 @@ function renderPatch(){
     <div class="gt">Заттар мен механика</div><ul class="why" style="margin:4px 0 0;padding-left:18px">${P42AITEM.map(x=>`<li style="margin:3px 0">${x}</li>`).join('')}</ul></details>`;
   box.querySelectorAll('.pch').forEach(b=>b.onclick=()=>{ HG=+b.dataset.id; LS.set('hg',HG); buzz(8); renderGuide(); document.getElementById('hguide').scrollIntoView({behavior:RM?'auto':'smooth',block:'start'}); });
 }
-function renderMeta(){ renderPatch(); renderTimer(); renderCds(); renderGuide(); renderMyHeroes(); renderTiers(); renderLive(); }
+function renderMeta(){ renderPatch(); renderDuo(); renderGuide(); renderMyHeroes(); renderTiers(); renderLive(); }
 /* ---------- CAPTAIN'S MODE жаттығу (кезек шамамен 7.3x: 7 бан · 2 пик · 3 бан · 6 пик · 4 бан · 2 пик) ---------- */
 const CMSEQ=[['b','A'],['b','B'],['b','B'],['b','A'],['b','A'],['b','B'],['b','B'],['p','A'],['p','B'],['b','A'],['b','A'],['b','B'],
   ['p','B'],['p','A'],['p','A'],['p','B'],['p','B'],['p','A'],['b','A'],['b','B'],['b','B'],['b','A'],['p','A'],['p','B']];
@@ -2644,66 +2660,6 @@ async function freshStats(){
 setTimeout(watchChanges,8000);
 setInterval(freshStats,30*60e3); addEventListener('visibilitychange',()=>{ if(!document.hidden) freshStats(); });
 /* ---------- ойын таймері: руналар, Терзатель, Рошан (дірілмен ескертеді) ---------- */
-let TMR=LS.get('tmr')||null, TMRI=0, TMRW={};
-const fmt=t=>{ const a=Math.abs(t), m=Math.floor(a/60), s=Math.floor(a%60); return (t<0?'-':'')+m+':'+String(s).padStart(2,'0'); };
-const nextEvery=(t,start,step)=>t<start?start:start+Math.ceil((t-start+0.001)/step)*step;
-function gameT(){ return TMR?(Date.now()-TMR.t0)/1000:0; }
-function tEvents(t){
-  const ev=[
-    {k:'pw',n:'Күш руна',at:nextEvery(t,360,120),c:'#7AB8FF'},
-    {k:'bt',n:'Bounty руна',at:nextEvery(t,0,180),c:'#E3B23C'},
-    {k:'ws',n:'Wisdom руна',at:nextEvery(t,420,420),c:'#B98CFF'},
-    {k:'lt',n:'Лотос',at:nextEvery(t,180,180),c:'#F28BC0'},
-    {k:'dn',n:(Math.floor(Math.max(t,0)/300)%2?'Күн':'Түн'),at:nextEvery(t,0,300),c:'#9AA4B8'}];
-  if(t<900) ev.push({k:'tr',n:'Терзатель (Greater Horn)',at:900,c:'#D9584A',big:1});
-  if(TMR&&TMR.torm!=null&&t<TMR.torm+600) ev.push({k:'tq',n:'Терзатель қайта шығады',at:TMR.torm+600,c:'#D9584A',big:1});
-  if(LS.get('stk')&&t>=60) ev.push({k:'st',n:'Стак (лагерьді тарт)',at:Math.floor((t+7)/60)*60+53,c:'#9FE3B5'});
-  if(TMR&&TMR.rosh!=null){ const d=TMR.rosh;
-    if(t<d+300) ev.push({k:'ag',n:'Aegis бітеді',at:d+300,c:'#E3B23C',big:1});
-    if(t<d+480) ev.push({k:'r1',n:'Рошан — ерте уақыт',at:d+480,c:'#4FB477',big:1});
-    else if(t<d+660) ev.push({k:'r2',n:'Рошан — соңғы уақыт',at:d+660,c:'#4FB477',big:1}); }
-  return ev.sort((a,b)=>a.at-b.at);
-}
-
-/* ---------- РОШАН ДРОП ---------- */
-const ROSHDROP=n=>n<=1?'Aegis':n===2?'Aegis + Cheese':'Aegis + Cheese + Aghanim\'s Blessing / Refresher Shard';
-/* ---------- ҚАРСЫЛАС УЛЬТЫ МЕН БАЙ-БЭК ТРЕКЕРІ ----------
-   Ульт кулдауны: dotaconstants (abilities.json), деңгей 1/2/3. Octarine, талант, Aghanim ескерілмейді. */
-const ULTCD={"1":["Mana Void",[100,85,70],"antimage_mana_void"],"2":["Culling Blade",[80,75,70],"axe_culling_blade"],"3":["Fiend's Grip",[125,110,95],"bane_fiends_grip"],"4":["Rupture",[75,70,65],"bloodseeker_rupture"],"5":["Freezing Field",[110,100,90],"crystal_maiden_freezing_field"],"7":["Echo Slam",[125,115,105],"earthshaker_echo_slam"],"8":["Omnislash",[120],"juggernaut_omni_slash"],"9":["Moonlight Shadow",[120,110,100],"mirana_invis"],"11":["Requiem of Souls",[120,110,100],"nevermore_requiem"],"10":["Morph",[125,90,55],"morphling_replicate"],"13":["Dream Coil",[80,75,70],"puck_dream_coil"],"15":["Eye of the Storm",[80,70,60],"razor_eye_of_the_storm"],"16":["Epicenter",[120,110,100],"sandking_epicenter"],"18":["God's Strength",[110,105,100],"sven_gods_strength"],"20":["Nether Swap",[46,38,30],"vengefulspirit_nether_swap"],"21":["Focus Fire",[50,40,30],"windrunner_focusfire"],"22":["Thundergod's Wrath",[130],"zuus_thundergods_wrath"],"23":["Ghostship",[90,80,70],"kunkka_ghostship"],"25":["Laguna Blade",[70,60,50],"lina_laguna_blade"],"31":["Chain Frost",[100,80,60],"lich_chain_frost"],"26":["Finger of Death",[110,70,30],"lion_finger_of_death"],"27":["Fowl Play",[120],"shadow_shaman_fowl_play"],"29":["Ravage",[150,145,140],"tidehunter_ravage"],"30":["Death Ward",[100,90,80],"witch_doctor_death_ward"],"33":["Black Hole",[180,170,160],"enigma_black_hole"],"34":["Keen Conveyance",[50],"tinker_keen_teleport"],"36":["Reaper's Scythe",[95],"necrolyte_reapers_scythe"],"37":["Chaotic Offering",[165],"warlock_rain_of_chaos"],"38":["Primal Roar",[90,75,60],"beastmaster_primal_roar"],"39":["Sonic Wave",[105,90,75],"queenofpain_sonic_wave"],"40":["Noxious Plague",[100,90,80],"venomancer_noxious_plague"],"41":["Chronosphere",[155,145,135],"faceless_void_chronosphere"],"42":["Reincarnation",[180,150,120],"skeleton_king_reincarnation"],"43":["Exorcism",[145,135,125],"death_prophet_exorcism"],"44":["Blur",[45],"phantom_assassin_blur"],"47":["Viper Strike",[50,40,30],"viper_viper_strike"],"48":["Eclipse",[105],"luna_eclipse"],"49":["Elder Dragon Form",[100],"dragon_knight_elder_dragon_form"],"50":["Nothl Projection",[70,60,50],"dazzle_nothl_projection"],"51":["Hookshot",[60,45,30],"rattletrap_hookshot"],"53":["Wrath of Nature",[85],"furion_wrath_of_nature"],"54":["Infest",[80,65,50],"life_stealer_infest"],"55":["Wall of Replica",[80],"dark_seer_wall_of_replica"],"56":["Burning Army",[70],"clinkz_burning_army"],"57":["Guardian Angel",[100,90,80],"omniknight_guardian_angel"],"60":["Dark Ascension",[140,135,130],"night_stalker_darkness"],"61":["Insatiable Hunger",[45,40,35,30],"broodmother_insatiable_hunger"],"63":["Time Lapse",[70,55,40],"weaver_time_lapse"],"64":["Macropyre",[90,80,70],"jakiro_macropyre"],"65":["Flaming Lasso",[90,75,60],"batrider_flaming_lasso"],"66":["Hand of God",[150,130,110],"chen_hand_of_god"],"67":["Haunt",[160,150,140],"spectre_haunt"],"69":["Doom",[140,130,120],"doom_bringer_doom"],"68":["Ice Blast",[50,45,40],"ancient_apparition_ice_blast"],"70":["Enrage",[60,45,30],"ursa_enrage"],"71":["Nether Strike",[75,55,35],"spirit_breaker_nether_strike"],"72":["Call Down",[75,65,55],"gyrocopter_call_down"],"73":["Chemical Rage",[60],"alchemist_chemical_rage"],"74":["Chaos Meteor",[50],"invoker_chaos_meteor"],"75":["Global Silence",[120],"silencer_global_silence"],"76":["Sanity's Eclipse",[140,130,120],"obsidian_destroyer_sanity_eclipse"],"77":["Wolf Bite",[105,95,85],"lycan_wolf_bite"],"78":["Primal Split",[140,130,120],"brewmaster_primal_split"],"79":["Demonic Purge",[70,65,60],"shadow_demon_demonic_purge"],"80":["True Form",[60,55,50],"lone_druid_true_form"],"81":["Phantasm",[85,80,75],"chaos_knight_phantasm"],"83":["Overgrowth",[110,100,90],"treant_overgrowth"],"85":["Ceaseless Dirge",[480],"undying_ceaseless_dirge"],"87":["Static Storm",[100,85,70],"disruptor_static_storm"],"88":["Vendetta",[80,70,60],"nyx_assassin_vendetta"],"89":["Song of the Siren",[160,130,100],"naga_siren_song_of_the_siren"],"90":["Spirit Form",[85,80,75],"keeper_of_the_light_spirit_form"],"91":["Relocate",[90,80,70],"wisp_relocate"],"92":["Summon Familiars",[120,110,100],"visage_summon_familiars"],"93":["Shadow Dance",[50,40,30],"slark_shadow_dance"],"94":["Stone Gaze",[90],"medusa_stone_gaze"],"95":["Battle Trance",[90,80,70],"troll_warlord_battle_trance"],"96":["Stampede",[100,95,90],"centaur_stampede"],"97":["Reverse Polarity",[115],"magnataur_reverse_polarity"],"101":["Mystic Flare",[55,35,15],"skywrath_mage_mystic_flare"],"102":["Borrowed Time",[85,75,65],"abaddon_borrowed_time"],"103":["Earth Splitter",[100,95,90],"elder_titan_earth_splitter"],"104":["Duel",[60,55,50],"legion_commander_duel"],"107":["Magnetize",[100,90,80],"earth_spirit_magnetize"],"109":["Sunder",[110,75,40],"terrorblade_sunder"],"110":["Supernova",[120],"phoenix_supernova"],"111":["False Promise",[110,85,60],"oracle_false_promise"],"105":["Minefield Sign",[60],"techies_minefield_sign"],"112":["Winter's Curse",[100,90,80],"winter_wyvern_winters_curse"],"113":["Tempest Double",[60,55,50],"arc_warden_tempest_double"],"108":["Fiend's Gate",[115,105,95],"abyssal_underlord_dark_portal"],"114":["Wukong's Command",[100,90,80],"monkey_king_wukongs_command"],"120":["Rolling Thunder",[100,90,80],"pangolier_gyroshell"],"119":["Terrorize",[100,90,80],"dark_willow_terrorize"],"121":["Soulbind",[70,65,60],"grimstroke_soul_chain"],"129":["Arena Of Blood",[105,95,85],"mars_arena_of_blood"],"128":["Mortimer Kisses",[120,110,100],"snapfire_mortimer_kisses"],"123":["Sharpshooter",[45],"hoodwink_sharpshooter"],"135":["Solar Guardian",[110,100,90],"dawnbreaker_solar_guardian"],"136":["Unleash",[80,70,60],"marci_unleash"],"137":["Pulverize",[45,40,35],"primal_beast_pulverize"],"138":["Pierce the Veil",[75,60,45],"muerta_pierce_the_veil"],"131":["Wheel of Wonder",[90,80,70],"ringmaster_wheel"],"150":["The Howling Mass",[110,100,90],"bex_howling_mass"]};
-const BBCD=480; let CDT=LS.get('cdt')||[], CDI=0;
-function ultLvl(){ const t=TMR?gameT():null; return t==null?2:t<1080?1:t<1680?2:3; } // 18 мин / 28 мин шамамен
-function renderCds(){
-  const box=document.getElementById('cds'); if(!box) return;
-  const fs=foeHeroes(); CDT=CDT.filter(c=>c.end>Date.now()-60000);
-  if(!fs.length){ box.innerHTML=`<div class="card cdc"><h3>Қарсылас ульттары</h3><p class="why" style="margin:4px 0 0">Пик бетінде қарсыластарды қос — олардың ульты мен бай-бэгін осы жерден бақылайсың.</p></div>`; return; }
-  const lv=LS.get('cdlv')||0, L=lv||ultLvl();
-  box.innerHTML=`<div class="card cdc"><div class="cdh"><h3>Қарсылас ульттары</h3><button class="chip" id="cdLv">Ульт деңгейі: ${lv?L:'авто ('+L+')'}</button></div>
-    <p class="why" style="margin:2px 0 8px">Жау ульт қолданса немесе бай-бэк алса — бас. Дайын болғанда діріл береді.</p>
-    <div class="cdg">${fs.map(f=>{ const u=ULTCD[f.id], uc=CDT.find(c=>c.hid===f.id&&c.k==='u'), bc=CDT.find(c=>c.hid===f.id&&c.k==='b');
-      const cell=(k,c,lab,img,dis)=>`<button class="cdb${c&&c.end>Date.now()?' run':c?' rdy':''}" data-h="${f.id}" data-k="${k}" ${dis?'disabled':''}>${img}<span class="cdn">${lab}</span><b class="cdt" data-end="${c?c.end:0}">${c?'':'—'}</b></button>`;
-      return `<div class="cdr"><img class="cdp" src="${f.img}" alt="" title="${f.localized_name}">
-        ${u?cell('u',uc,u[0],`<img class="cda" src="https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/abilities/${u[2]}.png" alt="" loading="lazy" onerror="this.style.visibility='hidden'">`):`<div class="cdb na"><span class="cdn">Ульт қысқа — бақылау керек емес</span></div>`}
-        ${cell('b',bc,'Бай-бэк','<i class="cdbb">BB</i>').replace('class="cdb','class="cdb bb')}</div>`; }).join('')}</div>
-    ${CDT.length?'<button class="chip" id="cdClr" style="margin-top:8px">Барлығын тазалау</button>':''}</div>`;
-  box.querySelectorAll('.cdb[data-h]').forEach(b=>b.onclick=()=>{ const hid=+b.dataset.h, k=b.dataset.k, f=BYID[hid];
-    const ex=CDT.find(c=>c.hid===hid&&c.k===k); if(ex&&ex.end>Date.now()){ CDT=CDT.filter(c=>c!==ex); LS.set('cdt',CDT); buzz(6); renderCds(); return; }
-    const u=ULTCD[hid], cd=k==='b'?BBCD:(u[1][Math.min(u[1].length,L)-1]||u[1][0]);
-    CDT=CDT.filter(c=>!(c.hid===hid&&c.k===k)); CDT.push({hid,k,end:Date.now()+cd*1000,n:(f?f.localized_name:'')+' — '+(k==='b'?'бай-бэк':u[0])});
-    LS.set('cdt',CDT); buzz(14); toast((f?f.localized_name:'')+': '+(k==='b'?'бай-бэк':u[0])+' · '+fmt(cd)); renderCds(); });
-  const lb=document.getElementById('cdLv'); if(lb) lb.onclick=()=>{ LS.set('cdlv',(lv+1)%4); renderCds(); };
-  const cl=document.getElementById('cdClr'); if(cl) cl.onclick=()=>{ CDT=[]; LS.set('cdt',CDT); renderCds(); };
-  tickCds(); clearInterval(CDI); if(CDT.length) CDI=setInterval(tickCds,500);
-}
-function tickCds(){
-  const now=Date.now(); let fired=false;
-  CDT.forEach(c=>{ if(!c.w&&c.end<=now){ c.w=1; fired=true; buzz([70,50,70]); toast('✅ '+c.n+' — ДАЙЫН'); }
-    else if(!c.w15&&c.end-now<=15000&&c.end>now){ c.w15=1; buzz(30); toast(c.n+' — 15 сек'); } });
-  if(fired) LS.set('cdt',CDT);
-  document.querySelectorAll('.cdt[data-end]').forEach(e=>{ const end=+e.dataset.end; if(!end) return; const l=(end-now)/1000;
-    e.textContent=l>0?fmt(l):'ДАЙЫН'; const b=e.closest('.cdb'); if(b){ b.classList.toggle('run',l>0); b.classList.toggle('rdy',l<=0); } });
-  if(!CDT.some(c=>c.end>now-60000)) clearInterval(CDI);
-}
-if((LS.get('cdt')||[]).some(c=>c.end>Date.now())) CDI=setInterval(tickCds,1000);
 /* ---------- ПИК ТӘРТІБІ: геройды қаншалықты оңай контрпиктейді ---------- */
 let VULN=null;
 function vulnInit(){
@@ -2721,32 +2677,6 @@ function pickOrder(h){
   if(x<=V.lo) return ' · <span class="pko safe">🔒 ерте алуға болады</span>';
   return '';
 }
-function renderTimer(){
-  const box=document.getElementById('timer'); if(!box) return;
-  const on=!!TMR, t=gameT();
-  box.innerHTML=`<div class="card tmr"><div class="clk" id="clk">${on?fmt(t):'0:00'}</div>
-    <div class="tbtn">${on?`<button class="chip" data-a="m">−10с</button><button class="chip" data-a="p">+10с</button><button class="chip gold" data-a="r">Рошан өлді${TMR.rn?' ('+TMR.rn+')':''}</button><button class="chip" data-a="q">Терзатель өлді</button><button class="chip" data-a="x">Тоқтату</button>`
-      :`<button class="btn gold" data-a="s">▶ Горн — бастау (0:00)</button>`}<button class="chip${LS.get('stk')?' on':''}" data-a="k">⛺ Стак ескерту</button></div>
-    ${on&&TMR.rn?`<p class="rdrop">Рошан №${TMR.rn+1} түсіреді: <b>${ROSHDROP(TMR.rn+1)}</b></p>`:''}<div id="evs"></div><p class="why" style="margin:8px 0 0">Оқиғадан 15 сек бұрын діріл мен хабар. Уақыт ойыннан қашықтаса — ±10с.</p></div>`;
-  box.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{ const a=b.dataset.a; buzz(10);
-    if(a==='s'){ TMR={t0:Date.now(),rosh:null}; TMRW={}; }
-    if(a==='m') TMR.t0+=10000; if(a==='p') TMR.t0-=10000;
-    if(a==='r'){ TMR.rosh=gameT(); TMR.rn=(TMR.rn||0)+1; toast('Рошан №'+TMR.rn+': '+ROSHDROP(TMR.rn)+' · келесі '+fmt(TMR.rosh+480)+' – '+fmt(TMR.rosh+660)); }
-    if(a==='q'){ TMR.torm=gameT(); toast('Терзатель: '+fmt(TMR.torm+600)); }
-    if(a==='x'){ TMR=null; }
-    if(a==='k'){ LS.set('stk',!LS.get('stk')); toast(LS.get('stk')?'Стак ескерту қосулы (xx:53)':'Стак ескерту өшірулі'); }
-    LS.set('tmr',TMR); renderTimer(); });
-  tickTimer(); clearInterval(TMRI); if(on) TMRI=setInterval(tickTimer,500);
-}
-function tickTimer(){
-  const c=document.getElementById('clk'), e=document.getElementById('evs'); if(!TMR){ if(e) e.innerHTML=''; return; }
-  const t=gameT(); if(c) c.textContent=fmt(t);
-  const ev=tEvents(t);
-  ev.forEach(x=>{ const left=x.at-t, id=x.k+Math.round(x.at); if(left<=15&&left>0&&!TMRW[id]){ TMRW[id]=1; buzz(x.big?[60,60,60]:[40]); toast(x.n+' — '+Math.ceil(left)+' сек'); } });
-  if(e&&CURTAB==='p-meta') e.innerHTML=ev.map(x=>{ const left=x.at-t, soon=left<=30;
-    return `<div class="ev${soon?' soon':''}"><i style="background:${x.c}"></i><span>${x.n}</span><b>${fmt(left)}</b><small>${fmt(x.at)}</small></div>`; }).join('');
-}
-if(TMR) TMRI=setInterval(tickTimer,1000);
 let recAll=false;
 document.getElementById('recMore').onclick=()=>{ recAll=!recAll; renderRecs(); };
 function renderRecs(){
@@ -2822,6 +2752,48 @@ function maxFill(t){ // ең көп рөл толтыру (carry, mid, off, 2 с
 /* классикалық комбо (тексерілген, белгілі байланыстар) */
 const COMBOS=[["Io", "Gyrocopter", "Tether + Overload"], ["Io", "Tiny", "Toss + Tether"], ["Io", "Chaos Knight", "Relocate + Reality Rift"], ["Io", "Sven", "Tether + God's Strength"], ["Magnus", "Sven", "Empower + Great Cleave"], ["Magnus", "Troll Warlord", "Reverse Polarity + Battle Trance"], ["Magnus", "Phantom Assassin", "Empower + Coup de Grace"], ["Magnus", "Juggernaut", "Reverse Polarity + Omnislash"], ["Dazzle", "Huskar", "Shallow Grave + Berserker's Blood"], ["Ogre Magi", "Troll Warlord", "Bloodlust + Battle Trance"], ["Enigma", "Queen of Pain", "Black Hole + Sonic Wave"], ["Enigma", "Death Prophet", "Black Hole + Exorcism"], ["Faceless Void", "Invoker", "Chronosphere + Chaos Meteor"], ["Faceless Void", "Skywrath Mage", "Chronosphere + Mystic Flare"], ["Vengeful Spirit", "Drow Ranger", "Vengeance Aura + Multishot"], ["Disruptor", "Lina", "Kinetic Field + Light Strike Array"], ["Tidehunter", "Kunkka", "Ravage + Torrent"], ["Shadow Shaman", "Lycan", "Serpent Wards + Wolves (push)"]];
 const comboWith=(a,b)=>COMBOS.find(([x,y])=>(x===a&&y===b)||(x===b&&y===a));
+
+/* ---------- СВЯЗКАЛАР: бірге жақсы ойнайтын геройлар (7.42a, 1,6 млн ойын + белгілі комболар) ---------- */
+let DUOS=null, DUOF=LS.get('duof')||'all', DUOQ='';
+function duoAll(){
+  if(DUOS) return DUOS; const ids=MU7.ids, out=[];
+  for(let i=0;i<ids.length;i++) for(let j=i+1;j<ids.length;j++){ const v=syn7(ids[i],ids[j]); if(v!=null&&v>=1.5) out.push({a:ids[i],b:ids[j],v}); }
+  COMBOS.forEach(([x,y,t])=>{ const A=HEROES.find(z=>z.localized_name===x), B=HEROES.find(z=>z.localized_name===y); if(!A||!B) return;
+    let e=out.find(o=>(o.a===A.id&&o.b===B.id)||(o.a===B.id&&o.b===A.id)); if(!e){ e={a:A.id,b:B.id,v:syn7(A.id,B.id)??0}; out.push(e); } e.c=t; });
+  return DUOS=out.sort((p,q)=>(q.v+(q.c?1.5:0))-(p.v+(p.c?1.5:0)));
+}
+const duoRow=(d,i)=>{ const A=BYID[d.a], B=BYID[d.b]; if(!A||!B) return '';
+  const taken=new Set([...S.foe,...(S.ban||[])]), canAdd=S.mine.length<5&&!taken.has(d.a)&&!taken.has(d.b)&&!(S.mine.includes(d.a)&&S.mine.includes(d.b));
+  return `<div class="duo" style="--i:${i}"><span class="duh"><img src="${A.img}" alt=""><img src="${B.img}" alt=""></span>
+    <span class="dun"><b>${A.localized_name} + ${B.localized_name}</b>${d.c?`<small>⚡ ${d.c}</small>`:''}</span>
+    <em class="${d.v>=3?'gw':''}">${d.v>0?'+':''}${d.v.toFixed(1)}%</em>${canAdd?`<button class="dua" data-a="${d.a}" data-b="${d.b}" aria-label="+">+</button>`:'<i></i>'}</div>`; };
+function bindDuo(box,re){ box.querySelectorAll('.dua').forEach(b=>b.onclick=()=>{ const add=[+b.dataset.a,+b.dataset.b].filter(id=>!S.mine.includes(id));
+  add.forEach(id=>{ if(S.mine.length<5) S.mine.push(id); }); save(); board(); buzz(14); toast(add.map(id=>BYID[id].localized_name).join(' + ')+' командаға қосылды'); re(); }); }
+function renderDuo(){
+  const box=document.getElementById('duo'); if(!box||!HEROES.length) return;
+  const all=duoAll(), me=S.mine.map(id=>BYID[id]).filter(Boolean), q=DUOQ.trim().toLowerCase();
+  const qh=q?HEROES.filter(x=>x.localized_name.toLowerCase().includes(q)).map(x=>x.id):null;
+  const f=DUOF==='combo'?all.filter(d=>d.c):DUOF==='all'?all:all.filter(d=>d.a===+DUOF||d.b===+DUOF);
+  const L=(qh?f.filter(d=>qh.includes(d.a)||qh.includes(d.b)):f).slice(0,15);
+  box.innerHTML=`<div class="card duc"><div class="chips">${[['all','Ең күшті'],['combo','⚡ Комболар']].map(([k,t])=>`<button class="chip${DUOF===k?' on':''}" data-df="${k}">${t}</button>`).join('')}${me.map(x=>`<button class="chip${DUOF==x.id?' on':''}" data-df="${x.id}">${x.localized_name}</button>`).join('')}</div>
+    <input class="srch" id="duoQ" placeholder="Геройды ізде" autocomplete="off" value="${DUOQ.replace(/"/g,'')}">
+    <p class="why" style="margin:6px 0 8px">Пайыз — бір командада ойнағанда жеңіс қаншаға өседі. ⚡ — белгілі комбо. «+» — екеуін командаға қосу.</p>
+    <div class="dul">${L.map(duoRow).join('')||'<p class="why">Табылмады</p>'}</div></div>`;
+  box.querySelectorAll('[data-df]').forEach(b=>b.onclick=()=>{ DUOF=b.dataset.df; LS.set('duof',DUOF); buzz(6); renderDuo(); });
+  const qi=document.getElementById('duoQ'); qi.oninput=()=>{ DUOQ=qi.value; const pos=qi.selectionStart; renderDuo(); const n=document.getElementById('duoQ'); n.focus(); n.setSelectionRange(pos,pos); };
+  bindDuo(box,renderDuo);
+}
+/* Таңдау беті: біздің геройларға ең жақсы серіктер */
+function renderDuoPick(){
+  const box=document.getElementById('duop'); if(!box) return;
+  const me=S.mine.map(id=>BYID[id]).filter(Boolean); if(!me.length||me.length>=5){ box.innerHTML=''; return; }
+  const taken=new Set([...S.mine,...S.foe,...(S.ban||[])]);
+  const rows=me.map(m=>{ const ps=MU7.ids.filter(id=>!taken.has(id)).map(id=>({a:m.id,b:id,v:syn7(m.id,id)??-99,c:(comboWith(m.localized_name,(BYID[id]||{}).localized_name)||[])[2]})).filter(d=>BYID[d.b]&&d.v>-99)
+    .sort((x,y)=>(y.v+(y.c?1.5:0))-(x.v+(x.c?1.5:0))).slice(0,3); return {m,ps}; });
+  box.innerHTML=`<div class="card duc"><h3>Связкалар</h3><p class="why" style="margin:2px 0 8px">Біздің геройларға ең жақсы серік (жеңіс +%)</p>
+    ${rows.map(({m,ps})=>`<div class="dpr"><img class="dpm" src="${m.img}" alt=""><div class="dpl">${ps.map(d=>{ const B=BYID[d.b]; return `<button class="dpb" data-id="${d.b}" title="${B.localized_name}${d.c?' — '+d.c:''}"><img src="${B.img}" alt=""><span>${B.localized_name}</span><em>${d.c?'⚡ ':''}+${Math.max(0,d.v).toFixed(1)}%</em></button>`; }).join('')}</div></div>`).join('')}</div>`;
+  box.querySelectorAll('.dpb').forEach(b=>b.onclick=()=>{ const id=+b.dataset.id; if(S.mine.length<5&&!S.mine.includes(id)){ S.mine.push(id); save(); board(); buzz(12); toast(BYID[id].localized_name+' командаға қосылды'); } });
+}
 function teamScore(team,vsMap){
   const t=team.map(tagsOf), cnt=f=>t.filter(f).length;
   const fill=maxFill(t); let s=fill*2+(fill===5?2:0); const tags=[];
